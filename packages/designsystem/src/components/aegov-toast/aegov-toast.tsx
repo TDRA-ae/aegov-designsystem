@@ -3,6 +3,7 @@ import { TOAST_VARIANTS, TOAST_APPEARANCES, TOAST_POSITIONS, TOAST_MODES } from 
 import type { ToastVariant, ToastAppearance, ToastPosition, ToastMode } from '../../utils/types';
 import { warnIfInvalidEnumProp } from '../../utils/prop-validator';
 import { isRtl } from '../../utils/rtl';
+import { getToastLiveRegion } from '../../global/toast-live-region';
 
 const VARIANT_LABEL_AR: Record<string, string> = {
   default: 'الإشعار',
@@ -30,7 +31,6 @@ const CSS = {
   containerExpanded: 'aegov-toast-container--expanded',
   rackCount: 'aegov-toast-rack-count',
   rackCountBottom: 'aegov-toast-rack-count--bottom',
-  liveRegionId: 'aegov-toast-live-region',
   rackStylesId: 'aegov-toast-rack-styles',
 } as const;
 
@@ -99,55 +99,11 @@ function unregisterToast(position: ToastPosition, toast: HTMLAegovToastElement):
    SCREEN READER LIVE REGION
    ============================================ */
 
-let liveRegion: HTMLDivElement | null = null;
-let assertiveLiveRegion: HTMLDivElement | null = null;
-
-const VISUALLY_HIDDEN_STYLE = 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;';
-
-function getOrCreateLiveRegion(): HTMLDivElement {
-  if (liveRegion && document.body.contains(liveRegion)) {
-    return liveRegion;
-  }
-  // The globalScript (src/global/app.ts) pre-creates this exact element by id at app
-  // bootstrap, before this module's own `liveRegion` cache is ever populated — check the
-  // DOM first so we reuse it instead of creating a second, duplicate-id element that
-  // announceToast() would never actually be able to update via getElementById lookups.
-  const existing = document.getElementById(CSS.liveRegionId) as HTMLDivElement | null;
-  if (existing) {
-    liveRegion = existing;
-    return liveRegion;
-  }
-  liveRegion = document.createElement('div');
-  liveRegion.id = CSS.liveRegionId;
-  liveRegion.setAttribute('role', 'status');
-  liveRegion.setAttribute('aria-live', 'polite');
-  liveRegion.setAttribute('aria-atomic', 'true');
-  liveRegion.setAttribute('style', VISUALLY_HIDDEN_STYLE);
-  document.body.appendChild(liveRegion);
-  return liveRegion;
-}
-
-function getOrCreateAssertiveLiveRegion(): HTMLDivElement {
-  if (assertiveLiveRegion && document.body.contains(assertiveLiveRegion)) {
-    return assertiveLiveRegion;
-  }
-  const existing = document.getElementById(`${CSS.liveRegionId}-assertive`) as HTMLDivElement | null;
-  if (existing) {
-    assertiveLiveRegion = existing;
-    return assertiveLiveRegion;
-  }
-  assertiveLiveRegion = document.createElement('div');
-  assertiveLiveRegion.id = `${CSS.liveRegionId}-assertive`;
-  assertiveLiveRegion.setAttribute('role', 'alert');
-  assertiveLiveRegion.setAttribute('aria-live', 'assertive');
-  assertiveLiveRegion.setAttribute('aria-atomic', 'true');
-  assertiveLiveRegion.setAttribute('style', VISUALLY_HIDDEN_STYLE);
-  document.body.appendChild(assertiveLiveRegion);
-  return assertiveLiveRegion;
-}
+// Both regions are created at page load by src/global/toast-live-region.ts
+// (imported above), so the first toast is announced too.
 
 function announceToast(message: string, assertive = false): void {
-  const region = assertive ? getOrCreateAssertiveLiveRegion() : getOrCreateLiveRegion();
+  const region = getToastLiveRegion(assertive);
   // Clear then re-inject so screen readers detect the change
   region.textContent = '';
   requestAnimationFrame(() => {
