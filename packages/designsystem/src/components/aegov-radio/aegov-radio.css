@@ -38,16 +38,16 @@
    Focus outline colour matches the designsystem convention used by aegov-input et al:
    support-500 light (≥3:1 on white) / support-400 dark; neutrals seablue-500 / -400. */
 .aegov-radio.radio-variant-primary input[type="radio"]       { @apply border-primary-600 checked:bg-primary-600 focus-visible:outline-primary-support-500 dark:border-primary-400 dark:checked:bg-primary-500 dark:focus-visible:outline-primary-support-400; }
-.aegov-radio.radio-variant-primary input[type="radio"]::before { @apply bg-primary-50 dark:bg-primary-900/40; }
+.aegov-radio.radio-variant-primary input[type="radio"]::before { @apply bg-primary-50-dark-900-40; }
 
 .aegov-radio.radio-variant-secondary input[type="radio"]     { @apply border-secondary-600 checked:bg-secondary-600 focus-visible:outline-secondary-support-500 dark:border-secondary-400 dark:checked:bg-secondary-500 dark:focus-visible:outline-secondary-support-400; }
-.aegov-radio.radio-variant-secondary input[type="radio"]::before { @apply bg-secondary-50 dark:bg-secondary-900/40; }
+.aegov-radio.radio-variant-secondary input[type="radio"]::before { @apply bg-secondary-50-dark-900-40; }
 
-.aegov-radio.radio-variant-neutral-max input[type="radio"]   { @apply border-aeblack-800 checked:bg-aeblack-800 focus-visible:outline-seablue-500 dark:border-aeblack-300 dark:checked:bg-aeblack-300 dark:focus-visible:outline-seablue-400; }
-.aegov-radio.radio-variant-neutral-max input[type="radio"]::before { @apply bg-aeblack-100 dark:bg-aeblack-700; }
+.aegov-radio.radio-variant-neutral-max input[type="radio"]   { @apply border-aeblack-800-dark-300 checked:border-aeblack-800-dark-500 checked:bg-aeblack-800-dark-500 focus-visible:outline-seablue-500 dark:focus-visible:outline-seablue-400; }
+.aegov-radio.radio-variant-neutral-max input[type="radio"]::before { @apply bg-aeblack-100-dark-700; }
 
 .aegov-radio.radio-variant-neutral-min input[type="radio"]   { @apply border-aeblack-400 checked:bg-aeblack-400 focus-visible:outline-seablue-500 dark:border-aeblack-500 dark:checked:bg-aeblack-500 dark:focus-visible:outline-seablue-400; }
-.aegov-radio.radio-variant-neutral-min input[type="radio"]::before { @apply bg-aeblack-50 dark:bg-aeblack-800; }
+.aegov-radio.radio-variant-neutral-min input[type="radio"]::before { @apply bg-aeblack-50-dark-800; }
 
 /* Wrapper label for inline label mode */
 /* min-h-6: the whole row is the click target, at least 24 × 24 px at every size
@@ -239,7 +239,7 @@
 }
 
 .aegov-radio__error {
-  @apply text-sm text-aered-600 mt-1.5 flex items-start gap-1.5 leading-snug dark:text-aered-400;
+  @apply text-sm text-aered-600-dark-400 mt-1.5 flex items-start gap-1.5 leading-snug;
 }
 
 /* ============================
@@ -298,7 +298,7 @@
    ============================================================ */
 
 :host(.radio-appearance-cards) .radio__wrapper {
-  @apply w-full border-2 border-solid rounded-lg bg-white transition-all duration-200 dark:bg-aeblack-900;
+  @apply w-full border-2 border-solid rounded-lg bg-white-dark-aeblack-900 transition-all duration-200;
 }
 
 /* Card padding per size */
@@ -338,10 +338,10 @@
 }
 
 /* Card checked state */
-:host(.radio-appearance-cards) .radio-variant-primary .radio__wrapper:has(input:checked)    { @apply border-primary-600 bg-primary-50 dark:border-primary-400 dark:bg-primary-900/30; }
-:host(.radio-appearance-cards) .radio-variant-secondary .radio__wrapper:has(input:checked)  { @apply border-secondary-600 bg-secondary-50 dark:border-secondary-400 dark:bg-secondary-900/30; }
-:host(.radio-appearance-cards) .radio-variant-neutral-max .radio__wrapper:has(input:checked) { @apply border-aeblack-800 bg-aeblack-50 dark:border-aeblack-300 dark:bg-aeblack-700/30; }
-:host(.radio-appearance-cards) .radio-variant-neutral-min .radio__wrapper:has(input:checked) { @apply border-aeblack-400 bg-aeblack-50 dark:border-aeblack-500 dark:bg-aeblack-600/30; }
+:host(.radio-appearance-cards) .radio-variant-primary .radio__wrapper:has(input:checked)    { @apply border-primary-600-dark-400 bg-primary-50-dark-900-30; }
+:host(.radio-appearance-cards) .radio-variant-secondary .radio__wrapper:has(input:checked)  { @apply border-secondary-600-dark-400 bg-secondary-50-dark-900-30; }
+:host(.radio-appearance-cards) .radio-variant-neutral-max .radio__wrapper:has(input:checked) { @apply border-aeblack-800-dark-300 bg-aeblack-50-dark-900; }
+:host(.radio-appearance-cards) .radio-variant-neutral-min .radio__wrapper:has(input:checked) { @apply border-aeblack-400-dark-500 bg-aeblack-50-dark-800; }
 
 /* ============================================================
    Pills appearance
@@ -363,22 +363,21 @@
 /* Pill wrapper base */
 :host(.radio-appearance-pills) .radio__wrapper {
   @apply inline-flex items-center gap-0! rounded-full border-2 border-solid
-         bg-whitely-50 font-semibold
-         transition-all duration-200 cursor-pointer select-none
-         dark:bg-aeblack-800;
+         bg-whitely-50-dark-aeblack-800 font-semibold
+         transition-all duration-200 cursor-pointer select-none;
 }
 
 /* Pill rest border — per variant */
-:host(.radio-appearance-pills) .radio-variant-primary .radio__wrapper    { @apply border-primary-600 dark:border-primary-400; }
-:host(.radio-appearance-pills) .radio-variant-secondary .radio__wrapper  { @apply border-secondary-600 dark:border-secondary-400; }
-:host(.radio-appearance-pills) .radio-variant-neutral-max .radio__wrapper { @apply border-aeblack-800 dark:border-aeblack-300; }
-:host(.radio-appearance-pills) .radio-variant-neutral-min .radio__wrapper { @apply border-aeblack-400 dark:border-aeblack-500; }
+:host(.radio-appearance-pills) .radio-variant-primary .radio__wrapper    { @apply border-primary-600-dark-400; }
+:host(.radio-appearance-pills) .radio-variant-secondary .radio__wrapper  { @apply border-secondary-600-dark-400; }
+:host(.radio-appearance-pills) .radio-variant-neutral-max .radio__wrapper { @apply border-aeblack-800-dark-300; }
+:host(.radio-appearance-pills) .radio-variant-neutral-min .radio__wrapper { @apply border-aeblack-400-dark-500; }
 
 /* Pill label text color */
-:host(.radio-appearance-pills) .radio-variant-primary .radio__label-text    { @apply text-primary-600! dark:text-primary-300!; }
-:host(.radio-appearance-pills) .radio-variant-secondary .radio__label-text  { @apply text-secondary-600! dark:text-secondary-300!; }
-:host(.radio-appearance-pills) .radio-variant-neutral-max .radio__label-text { @apply text-aeblack-800! dark:text-aeblack-200!; }
-:host(.radio-appearance-pills) .radio-variant-neutral-min .radio__label-text { @apply text-aeblack-500! dark:text-aeblack-400!; }
+:host(.radio-appearance-pills) .radio-variant-primary .radio__label-text    { @apply text-primary-600-dark-300!; }
+:host(.radio-appearance-pills) .radio-variant-secondary .radio__label-text  { @apply text-secondary-600-dark-400!; }
+:host(.radio-appearance-pills) .radio-variant-neutral-max .radio__label-text { @apply text-aeblack-800-dark-200!; }
+:host(.radio-appearance-pills) .radio-variant-neutral-min .radio__label-text { @apply text-aeblack-500-dark-300!; }
 
 /* Pill padding + label size — per size */
 :host(.radio-appearance-pills) .radio--xs .radio__wrapper    { @apply px-2.5 py-0.5; }
@@ -401,7 +400,7 @@
 /* Pill checked — filled background */
 :host(.radio-appearance-pills) .radio-variant-primary .radio__wrapper:has(input:checked)    { @apply bg-primary-600 border-primary-600 dark:bg-primary-500 dark:border-primary-500; }
 :host(.radio-appearance-pills) .radio-variant-secondary .radio__wrapper:has(input:checked)  { @apply bg-secondary-600 border-secondary-600 dark:bg-secondary-500 dark:border-secondary-500; }
-:host(.radio-appearance-pills) .radio-variant-neutral-max .radio__wrapper:has(input:checked) { @apply bg-aeblack-800 border-aeblack-800 dark:bg-aeblack-300 dark:border-aeblack-300; }
+:host(.radio-appearance-pills) .radio-variant-neutral-max .radio__wrapper:has(input:checked) { @apply bg-aeblack-800-dark-500 border-aeblack-800-dark-500; }
 :host(.radio-appearance-pills) .radio-variant-neutral-min .radio__wrapper:has(input:checked) { @apply bg-aeblack-500 border-aeblack-500 dark:bg-aeblack-500 dark:border-aeblack-500; }
 
 /* Pill checked label text — white on filled background */
@@ -410,9 +409,9 @@
 }
 
 /* Pill checked hover */
-:host(.radio-appearance-pills) .radio-variant-primary .radio__wrapper:has(input:checked):hover:not(:has(input:disabled))    { @apply bg-primary-500 border-primary-500 dark:bg-primary-400 dark:border-primary-400; }
-:host(.radio-appearance-pills) .radio-variant-secondary .radio__wrapper:has(input:checked):hover:not(:has(input:disabled))  { @apply bg-secondary-500 border-secondary-500 dark:bg-secondary-400 dark:border-secondary-400; }
-:host(.radio-appearance-pills) .radio-variant-neutral-max .radio__wrapper:has(input:checked):hover:not(:has(input:disabled)) { @apply bg-aeblack-700 border-aeblack-700 dark:bg-aeblack-200 dark:border-aeblack-200; }
+:host(.radio-appearance-pills) .radio-variant-primary .radio__wrapper:has(input:checked):hover:not(:has(input:disabled))    { @apply bg-primary-500-dark-700 border-primary-500-dark-700; }
+:host(.radio-appearance-pills) .radio-variant-secondary .radio__wrapper:has(input:checked):hover:not(:has(input:disabled))  { @apply bg-secondary-500-dark-700 border-secondary-500-dark-700; }
+:host(.radio-appearance-pills) .radio-variant-neutral-max .radio__wrapper:has(input:checked):hover:not(:has(input:disabled)) { @apply bg-aeblack-700-dark-600 border-aeblack-700-dark-600; }
 :host(.radio-appearance-pills) .radio-variant-neutral-min .radio__wrapper:has(input:checked):hover:not(:has(input:disabled)) { @apply bg-aeblack-500 border-aeblack-500 dark:bg-aeblack-500 dark:border-aeblack-500; }
 
 /* Pill focus-visible outline */
@@ -533,7 +532,10 @@
 }
 
 /* Required marker after the label text (DS-A11Y-checkbox-03): aria-hidden, the
-   input already exposes required. Same colour as the other form components. */
+   input already exposes required. Same colour as the other form components.
+   text-aered-600-dark-400 is a light and dark pair (see component-mode-pairs.css):
+   a plain dark: rule can't see .dark from inside the shadow root, and aered-600
+   measured 4.17:1 on the dark page. */
 .radio__required {
-  @apply text-aered-600 dark:text-aered-400;
+  @apply text-aered-600-dark-400;
 }

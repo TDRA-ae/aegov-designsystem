@@ -34,11 +34,26 @@ const componentTailwindCss = readFileSync(
 ).replace(
   /^@theme \{/m,
   '@theme reference {'
-).replace(/^@source inline\([^)]*\);\n/gm, '');
+).replace(/^@source inline\([^)]*\);\n/gm, '')
+  // Light and dark colour pairs (bg-primary-600-dark-500 …) for shadow DOM
+  // components. Only component stylesheets get them: they are not in the theme
+  // a project imports. See the note at the top of component-mode-pairs.css.
+  + '\n' + readFileSync(resolve(__dirname, './component-mode-pairs.css'), 'utf8');
+
+// Give each light colour in the pairs the same fallback Tailwind writes for a
+// plain utility: bg-primary-600 compiles to var(--color-primary-600, var(--color-aegold-600)),
+// so the light side of a pair must compile to exactly that too.
+const themeColours = new Map(
+  [...componentTailwindCss.matchAll(/^\s*(--color-[a-z0-9-]+):\s*([^;]+);/gm)].map((m) => [m[1], m[2]] as [string, string])
+);
+const componentTailwindCssWithPairs = componentTailwindCss.replace(
+  /(var\(--aegov-[a-z0-9-]+, )var\((--color-[a-z0-9-]+)\)/g,
+  (whole, start: string, name: string) => (themeColours.has(name) ? `${start}var(${name}, ${themeColours.get(name)})` : whole)
+);
 
 setPluginConfigurationDefaults({
   enableDebug: !isProd,
-  injectTailwindConfiguration: () => componentTailwindCss,
+  injectTailwindConfiguration: () => componentTailwindCssWithPairs,
   stripComments: isProd,
   minify: isProd,
   optimise: !isProd

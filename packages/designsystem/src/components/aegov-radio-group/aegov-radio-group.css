@@ -7,7 +7,7 @@
 }
 
 .radio-group__legend {
-  @apply text-sm font-semibold text-aeblack-600 mb-3 dark:text-aeblack-200;
+  @apply text-sm font-semibold text-aeblack-600-dark-200 mb-3;
 }
 
 .radio-group__items {
@@ -47,18 +47,18 @@
 /* Validation surface (Layer 1) — see validation-engine-addon.md §2.6 */
 
 :host(.is-invalid) .radio-group__legend {
-  @apply text-aered-700 dark:text-aered-300;
+  @apply text-aered-700-dark-300;
 }
 
 .aegov-radio-group__error {
-  @apply text-sm text-aered-600 mt-1.5 flex items-start gap-1.5 leading-snug dark:text-aered-400;
+  @apply text-sm text-aered-600-dark-400 mt-1.5 flex items-start gap-1.5 leading-snug;
 }
 
 .aegov-radio-group__hint {
-  @apply text-sm text-aeblack-600 mt-1.5 leading-snug dark:text-aeblack-300;
+  @apply text-sm text-aeblack-600-dark-300 mt-1.5 leading-snug;
 }
 
 /* Required marker in the legend (DS-A11Y-checkbox-03). */
 .radio-group__required {
-  @apply text-aered-600 dark:text-aered-400;
+  @apply text-aered-600-dark-400;
 }

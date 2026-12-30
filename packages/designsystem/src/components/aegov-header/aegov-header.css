@@ -182,14 +182,18 @@
   Only once pinned: translucent blurred backdrop plus a shadow, so scrolling
   content stays faintly visible behind the bar.
 
-  --aegov-header-stuck-bg is the theming hook. `dark:` utilities and
-  :host-context(.dark) are both unreliable here — the .dark class lives on
-  :root, outside this shadow tree, and :host-context() is not implemented
-  across engines — so a dark theme sets the variable instead:
-    aegov-header { --aegov-header-stuck-bg: oklch(22.66% .008 264 / 0.7); }
+  --aegov-header-stuck-bg is the theming hook: set it on aegov-header (or
+  above it) to choose the bar colour yourself.
+
+  Dark mode: `dark:` utilities and :host-context(.dark) are both unreliable
+  here — the .dark class lives on :root, outside this shadow tree, and
+  :host-context() is not implemented across engines. So global.css sets the
+  internal --aegov-header-stuck-bg-default on .dark (the dark page surface at
+  the same 70% strength), and the bar reads it when the hook is not set.
+  Light mode keeps the value written here.
 */
 :host(.header--stuck) .header__nav-row {
-  background-color: var(--aegov-header-stuck-bg, color-mix(in oklab, var(--color-whitely-50, oklch(100% 0 0)) 70%, transparent));
+  background-color: var(--aegov-header-stuck-bg, var(--aegov-header-stuck-bg-default, color-mix(in oklab, var(--color-whitely-50, oklch(100% 0 0)) 70%, transparent)));
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   @apply shadow-md;
@@ -199,7 +203,7 @@
    see-through one with unreadable text. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :host(.header--stuck) .header__nav-row {
-    background-color: var(--aegov-header-stuck-bg-fallback, var(--color-whitely-50, oklch(100% 0 0)));
+    background-color: var(--aegov-header-stuck-bg-fallback, var(--aegov-header-stuck-bg-fallback-default, var(--color-whitely-50, oklch(100% 0 0))));
   }
 }
 

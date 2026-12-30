@@ -1,0 +1,143 @@
+/**
+ * Light and dark colour pairs for shadow DOM components. Build-time only:
+ * stencil.config.ts adds this file to the Tailwind setup used to compile each
+ * component's own stylesheet. It is not shipped and is not public API.
+ *
+ * Why: dark mode is the .dark class on <html>. A selector inside a shadow root
+ * can't see that class, so "text-primary-600 dark:text-primary-400" never turns
+ * dark there. Custom properties do inherit into shadow roots in every browser.
+ *
+ * How: each line below makes one colour name that holds both modes.
+ * "text-primary-600-dark-400" is primary-600 in light mode and primary-400 in
+ * dark mode. It compiles to
+ *     color: var(--aegov-primary-600-dark-400, var(--color-primary-600, …));
+ * The light colour is the fallback, written into the component itself, so light
+ * mode does not depend on any other file. ("…" is the theme's own value, which
+ * stencil.config.ts adds, the same as Tailwind does for "text-primary-600".) The dark colour is the --aegov-*
+ * variable, set on .dark in src/global/global.css. A last number such as
+ * "-900-30" is an opacity: primary-900 at 30%.
+ *
+ * Both sides point at the theme scale, so a project that overrides
+ * --color-primary-* or --color-secondary-* keeps its own colours in both modes.
+ *
+ * Adding a pair: add the line here and the matching dark value in global.css
+ * (between the "aegov:mode-pairs" marks). mode-pairs.spec.ts checks that the two
+ * files agree and that every name matches its values.
+ */
+@theme inline reference {
+  --color-primary-50-dark-900-30: var(--aegov-primary-50-dark-900-30, var(--color-primary-50));
+  --color-primary-50-dark-900-40: var(--aegov-primary-50-dark-900-40, var(--color-primary-50));
+  --color-primary-50-dark-primary-support-400: var(--aegov-primary-50-dark-primary-support-400, var(--color-primary-50));
+  --color-primary-100-dark-900-50: var(--aegov-primary-100-dark-900-50, var(--color-primary-100));
+  --color-primary-100-dark-900-60: var(--aegov-primary-100-dark-900-60, var(--color-primary-100));
+  --color-primary-200-dark-800: var(--aegov-primary-200-dark-800, var(--color-primary-200));
+  --color-primary-200-dark-900-70: var(--aegov-primary-200-dark-900-70, var(--color-primary-200));
+  --color-primary-500-dark-400: var(--aegov-primary-500-dark-400, var(--color-primary-500));
+  --color-primary-600-dark-300: var(--aegov-primary-600-dark-300, var(--color-primary-600));
+  --color-primary-600-dark-400: var(--aegov-primary-600-dark-400, var(--color-primary-600));
+  --color-primary-600-dark-500: var(--aegov-primary-600-dark-500, var(--color-primary-600));
+  --color-primary-600-dark-700: var(--aegov-primary-600-dark-700, var(--color-primary-600));
+  --color-primary-700-dark-200: var(--aegov-primary-700-dark-200, var(--color-primary-700));
+  --color-primary-700-dark-300: var(--aegov-primary-700-dark-300, var(--color-primary-700));
+  --color-primary-700-dark-400: var(--aegov-primary-700-dark-400, var(--color-primary-700));
+  --color-primary-800-dark-100: var(--aegov-primary-800-dark-100, var(--color-primary-800));
+  --color-primary-800-dark-200: var(--aegov-primary-800-dark-200, var(--color-primary-800));
+  --color-primary-900-dark-50: var(--aegov-primary-900-dark-50, var(--color-primary-900));
+  --color-primary-900-dark-whitely-100: var(--aegov-primary-900-dark-whitely-100, var(--color-primary-900));
+  --color-primary-950-dark-100: var(--aegov-primary-950-dark-100, var(--color-primary-950));
+  --color-primary-support-50-dark-aeblack-700: var(--aegov-primary-support-50-dark-aeblack-700, var(--color-primary-support-50));
+  --color-primary-support-500-dark-400: var(--aegov-primary-support-500-dark-400, var(--color-primary-support-500));
+  --color-secondary-50-dark-900-30: var(--aegov-secondary-50-dark-900-30, var(--color-secondary-50));
+  --color-secondary-50-dark-900-40: var(--aegov-secondary-50-dark-900-40, var(--color-secondary-50));
+  --color-secondary-50-dark-secondary-support-400: var(--aegov-secondary-50-dark-secondary-support-400, var(--color-secondary-50));
+  --color-secondary-100-dark-900-50: var(--aegov-secondary-100-dark-900-50, var(--color-secondary-100));
+  --color-secondary-100-dark-900-60: var(--aegov-secondary-100-dark-900-60, var(--color-secondary-100));
+  --color-secondary-200-dark-900-70: var(--aegov-secondary-200-dark-900-70, var(--color-secondary-200));
+  --color-secondary-500-dark-400: var(--aegov-secondary-500-dark-400, var(--color-secondary-500));
+  --color-secondary-600-dark-400: var(--aegov-secondary-600-dark-400, var(--color-secondary-600));
+  --color-secondary-600-dark-500: var(--aegov-secondary-600-dark-500, var(--color-secondary-600));
+  --color-secondary-600-dark-700: var(--aegov-secondary-600-dark-700, var(--color-secondary-600));
+  --color-secondary-700-dark-200: var(--aegov-secondary-700-dark-200, var(--color-secondary-700));
+  --color-secondary-700-dark-300: var(--aegov-secondary-700-dark-300, var(--color-secondary-700));
+  --color-secondary-700-dark-400: var(--aegov-secondary-700-dark-400, var(--color-secondary-700));
+  --color-secondary-800-dark-100: var(--aegov-secondary-800-dark-100, var(--color-secondary-800));
+  --color-secondary-800-dark-200: var(--aegov-secondary-800-dark-200, var(--color-secondary-800));
+  --color-secondary-800-dark-600: var(--aegov-secondary-800-dark-600, var(--color-secondary-800));
+  --color-secondary-900-dark-50: var(--aegov-secondary-900-dark-50, var(--color-secondary-900));
+  --color-secondary-900-dark-whitely-100: var(--aegov-secondary-900-dark-whitely-100, var(--color-secondary-900));
+  --color-secondary-support-50-dark-aeblack-700: var(--aegov-secondary-support-50-dark-aeblack-700, var(--color-secondary-support-50));
+  --color-secondary-support-500-dark-400: var(--aegov-secondary-support-500-dark-400, var(--color-secondary-support-500));
+  --color-aeblack-50-dark-700: var(--aegov-aeblack-50-dark-700, var(--color-aeblack-50));
+  --color-aeblack-50-dark-800: var(--aegov-aeblack-50-dark-800, var(--color-aeblack-50));
+  --color-aeblack-50-dark-900: var(--aegov-aeblack-50-dark-900, var(--color-aeblack-50));
+  --color-aeblack-100-dark-700: var(--aegov-aeblack-100-dark-700, var(--color-aeblack-100));
+  --color-aeblack-100-dark-800: var(--aegov-aeblack-100-dark-800, var(--color-aeblack-100));
+  --color-aeblack-100-dark-900: var(--aegov-aeblack-100-dark-900, var(--color-aeblack-100));
+  --color-aeblack-200-dark-500: var(--aegov-aeblack-200-dark-500, var(--color-aeblack-200));
+  --color-aeblack-200-dark-600: var(--aegov-aeblack-200-dark-600, var(--color-aeblack-200));
+  --color-aeblack-200-dark-700: var(--aegov-aeblack-200-dark-700, var(--color-aeblack-200));
+  --color-aeblack-300-dark-400: var(--aegov-aeblack-300-dark-400, var(--color-aeblack-300));
+  --color-aeblack-300-dark-500: var(--aegov-aeblack-300-dark-500, var(--color-aeblack-300));
+  --color-aeblack-300-dark-600: var(--aegov-aeblack-300-dark-600, var(--color-aeblack-300));
+  --color-aeblack-400-dark-500: var(--aegov-aeblack-400-dark-500, var(--color-aeblack-400));
+  --color-aeblack-400-dark-600: var(--aegov-aeblack-400-dark-600, var(--color-aeblack-400));
+  --color-aeblack-400-dark-700: var(--aegov-aeblack-400-dark-700, var(--color-aeblack-400));
+  --color-aeblack-500-dark-300: var(--aegov-aeblack-500-dark-300, var(--color-aeblack-500));
+  --color-aeblack-500-dark-400: var(--aegov-aeblack-500-dark-400, var(--color-aeblack-500));
+  --color-aeblack-600-dark-100: var(--aegov-aeblack-600-dark-100, var(--color-aeblack-600));
+  --color-aeblack-600-dark-200: var(--aegov-aeblack-600-dark-200, var(--color-aeblack-600));
+  --color-aeblack-600-dark-300: var(--aegov-aeblack-600-dark-300, var(--color-aeblack-600));
+  --color-aeblack-600-dark-500: var(--aegov-aeblack-600-dark-500, var(--color-aeblack-600));
+  --color-aeblack-700-dark-100: var(--aegov-aeblack-700-dark-100, var(--color-aeblack-700));
+  --color-aeblack-700-dark-200: var(--aegov-aeblack-700-dark-200, var(--color-aeblack-700));
+  --color-aeblack-700-dark-300: var(--aegov-aeblack-700-dark-300, var(--color-aeblack-700));
+  --color-aeblack-700-dark-whitely-50: var(--aegov-aeblack-700-dark-whitely-50, var(--color-aeblack-700));
+  --color-aeblack-800-dark-200: var(--aegov-aeblack-800-dark-200, var(--color-aeblack-800));
+  --color-aeblack-800-dark-300: var(--aegov-aeblack-800-dark-300, var(--color-aeblack-800));
+  --color-aeblack-800-dark-500: var(--aegov-aeblack-800-dark-500, var(--color-aeblack-800));
+  --color-aeblack-800-dark-600: var(--aegov-aeblack-800-dark-600, var(--color-aeblack-800));
+  --color-aeblack-800-dark-whitely-100: var(--aegov-aeblack-800-dark-whitely-100, var(--color-aeblack-800));
+  --color-aeblack-900-dark-100: var(--aegov-aeblack-900-dark-100, var(--color-aeblack-900));
+  --color-aeblack-900-dark-200: var(--aegov-aeblack-900-dark-200, var(--color-aeblack-900));
+  --color-aeblack-900-dark-300: var(--aegov-aeblack-900-dark-300, var(--color-aeblack-900));
+  --color-aeblack-900-dark-whitely-50: var(--aegov-aeblack-900-dark-whitely-50, var(--color-aeblack-900));
+  --color-aeblack-900-dark-whitely-100: var(--aegov-aeblack-900-dark-whitely-100, var(--color-aeblack-900));
+  --color-aeblack-950-dark-300: var(--aegov-aeblack-950-dark-300, var(--color-aeblack-950));
+  --color-aeblack-950-dark-whitely-100: var(--aegov-aeblack-950-dark-whitely-100, var(--color-aeblack-950));
+  --color-whitely-50-dark-aeblack-800: var(--aegov-whitely-50-dark-aeblack-800, var(--color-whitely-50));
+  --color-whitely-100-dark-aeblack-700: var(--aegov-whitely-100-dark-aeblack-700, var(--color-whitely-100));
+  --color-whitely-200-dark-aeblack-600: var(--aegov-whitely-200-dark-aeblack-600, var(--color-whitely-200));
+  --color-whitely-200-dark-aeblack-700: var(--aegov-whitely-200-dark-aeblack-700, var(--color-whitely-200));
+  --color-whitely-300-dark-aeblack-600: var(--aegov-whitely-300-dark-aeblack-600, var(--color-whitely-300));
+  --color-whitely-500-dark-aeblack-500: var(--aegov-whitely-500-dark-aeblack-500, var(--color-whitely-500));
+  --color-white-dark-aeblack-800: var(--aegov-white-dark-aeblack-800, var(--color-white));
+  --color-white-dark-aeblack-900: var(--aegov-white-dark-aeblack-900, var(--color-white));
+  --color-aered-50-dark-900-30: var(--aegov-aered-50-dark-900-30, var(--color-aered-50));
+  --color-aered-50-dark-900-40: var(--aegov-aered-50-dark-900-40, var(--color-aered-50));
+  --color-aered-50-dark-950: var(--aegov-aered-50-dark-950, var(--color-aered-50));
+  --color-aered-50-dark-aeblack-700: var(--aegov-aered-50-dark-aeblack-700, var(--color-aered-50));
+  --color-aered-100-dark-900-50: var(--aegov-aered-100-dark-900-50, var(--color-aered-100));
+  --color-aered-100-dark-900-60: var(--aegov-aered-100-dark-900-60, var(--color-aered-100));
+  --color-aered-200-dark-900-70: var(--aegov-aered-200-dark-900-70, var(--color-aered-200));
+  --color-aered-500-dark-400: var(--aegov-aered-500-dark-400, var(--color-aered-500));
+  --color-aered-600-dark-200: var(--aegov-aered-600-dark-200, var(--color-aered-600));
+  --color-aered-600-dark-300: var(--aegov-aered-600-dark-300, var(--color-aered-600));
+  --color-aered-600-dark-400: var(--aegov-aered-600-dark-400, var(--color-aered-600));
+  --color-aered-600-dark-500: var(--aegov-aered-600-dark-500, var(--color-aered-600));
+  --color-aered-700-dark-200: var(--aegov-aered-700-dark-200, var(--color-aered-700));
+  --color-aered-700-dark-300: var(--aegov-aered-700-dark-300, var(--color-aered-700));
+  --color-aered-700-dark-400: var(--aegov-aered-700-dark-400, var(--color-aered-700));
+  --color-aered-800-dark-100: var(--aegov-aered-800-dark-100, var(--color-aered-800));
+  --color-aered-800-dark-200: var(--aegov-aered-800-dark-200, var(--color-aered-800));
+  --color-aered-900-dark-50: var(--aegov-aered-900-dark-50, var(--color-aered-900));
+  --color-aegreen-600-dark-400: var(--aegov-aegreen-600-dark-400, var(--color-aegreen-600));
+  --color-seablue-50-dark-aeblack-700: var(--aegov-seablue-50-dark-aeblack-700, var(--color-seablue-50));
+  --color-seablue-500-dark-400: var(--aegov-seablue-500-dark-400, var(--color-seablue-500));
+  --color-camel-600-dark-400: var(--aegov-camel-600-dark-400, var(--color-camel-600));
+  --color-primary-100-dark-800: var(--aegov-primary-100-dark-800, var(--color-primary-100));
+  --color-secondary-100-dark-800: var(--aegov-secondary-100-dark-800, var(--color-secondary-100));
+  --color-aered-100-dark-800: var(--aegov-aered-100-dark-800, var(--color-aered-100));
+  --color-primary-500-dark-700: var(--aegov-primary-500-dark-700, var(--color-primary-500));
+  --color-secondary-500-dark-700: var(--aegov-secondary-500-dark-700, var(--color-secondary-500));
+  --color-aeblack-700-dark-600: var(--aegov-aeblack-700-dark-600, var(--color-aeblack-700));
+}

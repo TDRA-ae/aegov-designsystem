@@ -43,22 +43,22 @@
    Focus outline colour matches the designsystem convention used by aegov-input et al:
    support-500 light (≥3:1 on white) / support-400 dark; neutrals seablue-500 / -400. */
 .aegov-checkbox.checkbox-variant-primary input[type="checkbox"]       { @apply border-primary-600 checked:bg-primary-600 accent-primary-600 focus-visible:outline-primary-support-500 dark:border-primary-400 dark:checked:bg-primary-500 dark:accent-primary-500 dark:focus-visible:outline-primary-support-400 }
-.aegov-checkbox.checkbox-variant-primary input[type="checkbox"]::before { @apply bg-primary-50 dark:bg-primary-900/40; }
+.aegov-checkbox.checkbox-variant-primary input[type="checkbox"]::before { @apply bg-primary-50-dark-900-40; }
 
 .aegov-checkbox.checkbox-variant-secondary input[type="checkbox"]     { @apply border-secondary-600 checked:bg-secondary-600 accent-secondary-600 focus-visible:outline-secondary-support-500 dark:border-secondary-400 dark:checked:bg-secondary-500 dark:accent-secondary-500 dark:focus-visible:outline-secondary-support-400; }
-.aegov-checkbox.checkbox-variant-secondary input[type="checkbox"]::before { @apply bg-secondary-50 dark:bg-secondary-900/40; }
+.aegov-checkbox.checkbox-variant-secondary input[type="checkbox"]::before { @apply bg-secondary-50-dark-900-40; }
 
-.aegov-checkbox.checkbox-variant-neutral-max input[type="checkbox"]   { @apply border-aeblack-800 checked:bg-aeblack-800 accent-aeblack-800 focus-visible:outline-seablue-500 dark:border-aeblack-300 dark:checked:bg-aeblack-300 dark:accent-aeblack-300 dark:focus-visible:outline-seablue-400; }
-.aegov-checkbox.checkbox-variant-neutral-max input[type="checkbox"]::before { @apply bg-aeblack-100 dark:bg-aeblack-700; }
+.aegov-checkbox.checkbox-variant-neutral-max input[type="checkbox"]   { @apply border-aeblack-800-dark-300 checked:border-aeblack-800-dark-500 checked:bg-aeblack-800-dark-500 accent-aeblack-800 focus-visible:outline-seablue-500 dark:focus-visible:outline-seablue-400; }
+.aegov-checkbox.checkbox-variant-neutral-max input[type="checkbox"]::before { @apply bg-aeblack-100-dark-700; }
 
 .aegov-checkbox.checkbox-variant-neutral-min input[type="checkbox"]   { @apply border-aeblack-400 checked:bg-aeblack-400 accent-aeblack-400 focus-visible:outline-seablue-500 dark:border-aeblack-500 dark:checked:bg-aeblack-500 dark:accent-aeblack-500 dark:focus-visible:outline-seablue-400; }
-.aegov-checkbox.checkbox-variant-neutral-min input[type="checkbox"]::before { @apply bg-aeblack-50 dark:bg-aeblack-800; }
+.aegov-checkbox.checkbox-variant-neutral-min input[type="checkbox"]::before { @apply bg-aeblack-50-dark-800; }
 
 /* Indeterminate fill follows variant */
 .aegov-checkbox.checkbox-variant-primary input[type="checkbox"]:indeterminate     { @apply bg-primary-600 dark:bg-primary-500; }
 .aegov-checkbox.checkbox-variant-secondary input[type="checkbox"]:indeterminate   { @apply bg-secondary-600 dark:bg-secondary-500; }
-.aegov-checkbox.checkbox-variant-neutral-max input[type="checkbox"]:indeterminate { @apply bg-aeblack-800 dark:bg-aeblack-300; }
-.aegov-checkbox.checkbox-variant-neutral-min input[type="checkbox"]:indeterminate { @apply bg-aeblack-800 dark:bg-aeblack-500; }
+.aegov-checkbox.checkbox-variant-neutral-max input[type="checkbox"]:indeterminate { @apply bg-aeblack-800-dark-500; }
+.aegov-checkbox.checkbox-variant-neutral-min input[type="checkbox"]:indeterminate { @apply bg-aeblack-800-dark-500; }
 
 /* Wrapper label for inline label mode */
 /* min-h-6: the whole row is the click target, at least 24 × 24 px at every size
@@ -253,7 +253,7 @@
 }
 
 .aegov-checkbox__error {
-  @apply text-sm text-aered-600 mt-1.5 flex items-start gap-1.5 leading-snug dark:text-aered-400;
+  @apply text-sm text-aered-600-dark-400 mt-1.5 flex items-start gap-1.5 leading-snug;
 }
 
 /* ============================================================
@@ -263,7 +263,7 @@
 
 /* Base card layout */
 :host(.checkbox-appearance-cards) .checkbox__wrapper {
-  @apply w-full border-2 border-solid rounded-lg bg-white transition-all duration-200 dark:bg-aeblack-900;
+  @apply w-full border-2 border-solid rounded-lg bg-white-dark-aeblack-900 transition-all duration-200;
 }
 
 /* Card padding per size */
@@ -305,10 +305,10 @@
 }
 
 /* Card checked state */
-:host(.checkbox-appearance-cards) .checkbox-variant-primary .checkbox__wrapper:has(input:checked)    { @apply border-primary-600 bg-primary-50 dark:border-primary-400 dark:bg-primary-900/30; }
-:host(.checkbox-appearance-cards) .checkbox-variant-secondary .checkbox__wrapper:has(input:checked)  { @apply border-secondary-600 bg-secondary-50 dark:border-secondary-400 dark:bg-secondary-900/30; }
-:host(.checkbox-appearance-cards) .checkbox-variant-neutral-max .checkbox__wrapper:has(input:checked) { @apply border-aeblack-800 bg-aeblack-50 dark:border-aeblack-300 dark:bg-aeblack-700/30; }
-:host(.checkbox-appearance-cards) .checkbox-variant-neutral-min .checkbox__wrapper:has(input:checked) { @apply border-aeblack-400 bg-aeblack-50 dark:border-aeblack-500 dark:bg-aeblack-600/30; }
+:host(.checkbox-appearance-cards) .checkbox-variant-primary .checkbox__wrapper:has(input:checked)    { @apply border-primary-600-dark-400 bg-primary-50-dark-900-30; }
+:host(.checkbox-appearance-cards) .checkbox-variant-secondary .checkbox__wrapper:has(input:checked)  { @apply border-secondary-600-dark-400 bg-secondary-50-dark-900-30; }
+:host(.checkbox-appearance-cards) .checkbox-variant-neutral-max .checkbox__wrapper:has(input:checked) { @apply border-aeblack-800-dark-300 bg-aeblack-50-dark-900; }
+:host(.checkbox-appearance-cards) .checkbox-variant-neutral-min .checkbox__wrapper:has(input:checked) { @apply border-aeblack-400-dark-500 bg-aeblack-50-dark-800; }
 
 /* ============================================================
    Pills appearance
@@ -331,22 +331,21 @@
 /* Pill wrapper base — overrides default flex/items-start */
 :host(.checkbox-appearance-pills) .checkbox__wrapper {
   @apply inline-flex items-center gap-0 rounded-full border-2
-         bg-whitely-50 font-semibold
-         transition-all duration-200 cursor-pointer
-         dark:bg-aeblack-800;
+         bg-whitely-50-dark-aeblack-800 font-semibold
+         transition-all duration-200 cursor-pointer;
 }
 
 /* Pill rest border + text color — per variant */
-:host(.checkbox-appearance-pills) .checkbox-variant-primary .checkbox__wrapper    { @apply border-primary-600 dark:border-primary-400; }
-:host(.checkbox-appearance-pills) .checkbox-variant-secondary .checkbox__wrapper  { @apply border-secondary-600 dark:border-secondary-400; }
-:host(.checkbox-appearance-pills) .checkbox-variant-neutral-max .checkbox__wrapper { @apply border-aeblack-800 dark:border-aeblack-300; }
-:host(.checkbox-appearance-pills) .checkbox-variant-neutral-min .checkbox__wrapper { @apply border-aeblack-400 dark:border-aeblack-500; }
+:host(.checkbox-appearance-pills) .checkbox-variant-primary .checkbox__wrapper    { @apply border-primary-600-dark-400; }
+:host(.checkbox-appearance-pills) .checkbox-variant-secondary .checkbox__wrapper  { @apply border-secondary-600-dark-400; }
+:host(.checkbox-appearance-pills) .checkbox-variant-neutral-max .checkbox__wrapper { @apply border-aeblack-800-dark-300; }
+:host(.checkbox-appearance-pills) .checkbox-variant-neutral-min .checkbox__wrapper { @apply border-aeblack-400-dark-500; }
 
 /* Pill label text color — rest state */
-:host(.checkbox-appearance-pills) .checkbox-variant-primary .checkbox__label-text    { @apply text-primary-600! dark:text-primary-300!; }
-:host(.checkbox-appearance-pills) .checkbox-variant-secondary .checkbox__label-text  { @apply text-secondary-600! dark:text-secondary-300!; }
-:host(.checkbox-appearance-pills) .checkbox-variant-neutral-max .checkbox__label-text { @apply text-aeblack-800! dark:text-aeblack-200!; }
-:host(.checkbox-appearance-pills) .checkbox-variant-neutral-min .checkbox__label-text { @apply text-aeblack-500! dark:text-aeblack-400!; }
+:host(.checkbox-appearance-pills) .checkbox-variant-primary .checkbox__label-text    { @apply text-primary-600-dark-300!; }
+:host(.checkbox-appearance-pills) .checkbox-variant-secondary .checkbox__label-text  { @apply text-secondary-600-dark-400!; }
+:host(.checkbox-appearance-pills) .checkbox-variant-neutral-max .checkbox__label-text { @apply text-aeblack-800-dark-200!; }
+:host(.checkbox-appearance-pills) .checkbox-variant-neutral-min .checkbox__label-text { @apply text-aeblack-500-dark-300!; }
 
 /* Pill padding + label size — per size */
 :host(.checkbox-appearance-pills) .checkbox--xs .checkbox__wrapper    { @apply px-2.5 py-0.5; }
@@ -369,7 +368,7 @@
 /* Pill checked — filled background */
 :host(.checkbox-appearance-pills) .checkbox-variant-primary .checkbox__wrapper:has(input:checked)    { @apply bg-primary-600 border-primary-600 dark:bg-primary-500 dark:border-primary-500; }
 :host(.checkbox-appearance-pills) .checkbox-variant-secondary .checkbox__wrapper:has(input:checked)  { @apply bg-secondary-600 border-secondary-600 dark:bg-secondary-500 dark:border-secondary-500; }
-:host(.checkbox-appearance-pills) .checkbox-variant-neutral-max .checkbox__wrapper:has(input:checked) { @apply bg-aeblack-800 border-aeblack-800 dark:bg-aeblack-300 dark:border-aeblack-300; }
+:host(.checkbox-appearance-pills) .checkbox-variant-neutral-max .checkbox__wrapper:has(input:checked) { @apply bg-aeblack-800-dark-500 border-aeblack-800-dark-500; }
 :host(.checkbox-appearance-pills) .checkbox-variant-neutral-min .checkbox__wrapper:has(input:checked) { @apply bg-aeblack-500 border-aeblack-500 dark:bg-aeblack-500 dark:border-aeblack-500; }
 
 /* Pill checked label text — white on filled background */
@@ -378,9 +377,9 @@
 }
 
 /* Pill checked hover */
-:host(.checkbox-appearance-pills) .checkbox-variant-primary .checkbox__wrapper:has(input:checked):hover:not(:has(input:disabled))    { @apply bg-primary-500 border-primary-500 dark:bg-primary-400 dark:border-primary-400; }
-:host(.checkbox-appearance-pills) .checkbox-variant-secondary .checkbox__wrapper:has(input:checked):hover:not(:has(input:disabled))  { @apply bg-secondary-500 border-secondary-500 dark:bg-secondary-400 dark:border-secondary-400; }
-:host(.checkbox-appearance-pills) .checkbox-variant-neutral-max .checkbox__wrapper:has(input:checked):hover:not(:has(input:disabled)) { @apply bg-aeblack-700 border-aeblack-700 dark:bg-aeblack-200 dark:border-aeblack-200; }
+:host(.checkbox-appearance-pills) .checkbox-variant-primary .checkbox__wrapper:has(input:checked):hover:not(:has(input:disabled))    { @apply bg-primary-500-dark-700 border-primary-500-dark-700; }
+:host(.checkbox-appearance-pills) .checkbox-variant-secondary .checkbox__wrapper:has(input:checked):hover:not(:has(input:disabled))  { @apply bg-secondary-500-dark-700 border-secondary-500-dark-700; }
+:host(.checkbox-appearance-pills) .checkbox-variant-neutral-max .checkbox__wrapper:has(input:checked):hover:not(:has(input:disabled)) { @apply bg-aeblack-700-dark-600 border-aeblack-700-dark-600; }
 :host(.checkbox-appearance-pills) .checkbox-variant-neutral-min .checkbox__wrapper:has(input:checked):hover:not(:has(input:disabled)) { @apply bg-aeblack-500 border-aeblack-500 dark:bg-aeblack-500 dark:border-aeblack-500; }
 
 /* Pill focus-visible outline — matches variant focus color from base checkbox rules */
@@ -576,7 +575,10 @@
 }
 
 /* Required marker after the label text (DS-A11Y-checkbox-03): aria-hidden, the
-   input already exposes required. Same colour as the other form components. */
+   input already exposes required. Same colour as the other form components.
+   text-aered-600-dark-400 is a light and dark pair (see component-mode-pairs.css):
+   a plain dark: rule can't see .dark from inside the shadow root, and aered-600
+   measured 4.17:1 on the dark page. */
 .checkbox__required {
-  @apply text-aered-600 dark:text-aered-400;
+  @apply text-aered-600-dark-400;
 }

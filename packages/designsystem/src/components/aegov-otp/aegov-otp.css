@@ -55,14 +55,14 @@
    ============================================ */
 
 .otp__cell {
-  @apply text-center font-extrabold bg-white outline-hidden w-full box-content px-1 dark:bg-aeblack-800;
+  @apply text-center font-extrabold bg-white-dark-aeblack-800 outline-hidden w-full box-content px-1;
   transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 
 /* Disabled digits keep the variant text colour (as in Figma); the 40% host
    dimming and the grey cell are the disabled treatment. */
 .otp__cell:disabled {
-  @apply bg-aeblack-100 cursor-not-allowed dark:bg-aeblack-900;
+  @apply bg-aeblack-100-dark-900 cursor-not-allowed;
 }
 
 /* ============================================
@@ -72,28 +72,28 @@
    ============================================ */
 
 /* Cell text colour */
-.aegov-otp.otp-variant-primary       .otp__cell { @apply text-primary-900 dark:text-whitely-100; }
-.aegov-otp.otp-variant-secondary     .otp__cell { @apply text-secondary-900 dark:text-whitely-100; }
-.aegov-otp.otp-variant-neutral-max   .otp__cell { @apply text-aeblack-950 dark:text-whitely-100; }
-.aegov-otp.otp-variant-neutral-min   .otp__cell { @apply text-aeblack-700 dark:text-aeblack-200; }
+.aegov-otp.otp-variant-primary       .otp__cell { @apply text-primary-900-dark-whitely-100; }
+.aegov-otp.otp-variant-secondary     .otp__cell { @apply text-secondary-900-dark-whitely-100; }
+.aegov-otp.otp-variant-neutral-max   .otp__cell { @apply text-aeblack-950-dark-whitely-100; }
+.aegov-otp.otp-variant-neutral-min   .otp__cell { @apply text-aeblack-700-dark-200; }
 
 /* Continuous wrapper — single border around the row */
-.aegov-otp.otp-variant-primary       .otp__wrapper--continuous { @apply border-primary-600 dark:border-primary-400; }
-.aegov-otp.otp-variant-secondary     .otp__wrapper--continuous { @apply border-secondary-600 dark:border-secondary-400; }
-.aegov-otp.otp-variant-neutral-max   .otp__wrapper--continuous { @apply border-aeblack-800 dark:border-aeblack-300; }
-.aegov-otp.otp-variant-neutral-min   .otp__wrapper--continuous { @apply border-aeblack-400 dark:border-aeblack-600; }
+.aegov-otp.otp-variant-primary       .otp__wrapper--continuous { @apply border-primary-600-dark-400; }
+.aegov-otp.otp-variant-secondary     .otp__wrapper--continuous { @apply border-secondary-600-dark-400; }
+.aegov-otp.otp-variant-neutral-max   .otp__wrapper--continuous { @apply border-aeblack-800-dark-300; }
+.aegov-otp.otp-variant-neutral-min   .otp__wrapper--continuous { @apply border-aeblack-400-dark-600; }
 
 /* Individual cells — border per cell */
-.aegov-otp.otp-variant-primary       .otp__wrapper--individual .otp__cell { @apply border-primary-600 dark:border-primary-400; }
-.aegov-otp.otp-variant-secondary     .otp__wrapper--individual .otp__cell { @apply border-secondary-600 dark:border-secondary-400; }
-.aegov-otp.otp-variant-neutral-max   .otp__wrapper--individual .otp__cell { @apply border-aeblack-800 dark:border-aeblack-300; }
-.aegov-otp.otp-variant-neutral-min   .otp__wrapper--individual .otp__cell { @apply border-aeblack-400 dark:border-aeblack-600; }
+.aegov-otp.otp-variant-primary       .otp__wrapper--individual .otp__cell { @apply border-primary-600-dark-400; }
+.aegov-otp.otp-variant-secondary     .otp__wrapper--individual .otp__cell { @apply border-secondary-600-dark-400; }
+.aegov-otp.otp-variant-neutral-max   .otp__wrapper--individual .otp__cell { @apply border-aeblack-800-dark-300; }
+.aegov-otp.otp-variant-neutral-min   .otp__wrapper--individual .otp__cell { @apply border-aeblack-400-dark-600; }
 
 /* Divider (continuous only) — same family shade as the wrapper border */
-.aegov-otp.otp-variant-primary       .otp__divider { @apply bg-primary-600 dark:bg-primary-400; }
-.aegov-otp.otp-variant-secondary     .otp__divider { @apply bg-secondary-600 dark:bg-secondary-400; }
-.aegov-otp.otp-variant-neutral-max   .otp__divider { @apply bg-aeblack-800 dark:bg-aeblack-300; }
-.aegov-otp.otp-variant-neutral-min   .otp__divider { @apply bg-aeblack-400 dark:bg-aeblack-600; }
+.aegov-otp.otp-variant-primary       .otp__divider { @apply bg-primary-600-dark-400; }
+.aegov-otp.otp-variant-secondary     .otp__divider { @apply bg-secondary-600-dark-400; }
+.aegov-otp.otp-variant-neutral-max   .otp__divider { @apply bg-aeblack-800-dark-300; }
+.aegov-otp.otp-variant-neutral-min   .otp__divider { @apply bg-aeblack-400-dark-600; }
 
 /* ============================================
    Variant focus — ring + offset + border swap to support-500 (light, ≥3:1 on white;
@@ -108,35 +108,32 @@
 
 .aegov-otp.otp-variant-primary .otp__wrapper--continuous:has(.otp__cell:focus-visible),
 .aegov-otp.otp-variant-primary .otp__wrapper--individual .otp__cell:focus-visible {
-  @apply ring-1 ring-offset-2 ring-primary-support-500 border-2 border-primary-support-500
-         dark:ring-primary-support-400 dark:border-primary-support-400;
+  @apply ring-1 ring-offset-2 ring-primary-support-500-dark-400 border-2 border-primary-support-500-dark-400;
 }
 
 .aegov-otp.otp-variant-secondary .otp__wrapper--continuous:has(.otp__cell:focus-visible),
 .aegov-otp.otp-variant-secondary .otp__wrapper--individual .otp__cell:focus-visible {
-  @apply ring-1 ring-offset-2 ring-secondary-support-500 border-2 border-secondary-support-500
-         dark:ring-secondary-support-400 dark:border-secondary-support-400;
+  @apply ring-1 ring-offset-2 ring-secondary-support-500-dark-400 border-2 border-secondary-support-500-dark-400;
 }
 
 .aegov-otp.otp-variant-neutral-max .otp__wrapper--continuous:has(.otp__cell:focus-visible),
 .aegov-otp.otp-variant-neutral-max .otp__wrapper--individual .otp__cell:focus-visible,
 .aegov-otp.otp-variant-neutral-min .otp__wrapper--continuous:has(.otp__cell:focus-visible),
 .aegov-otp.otp-variant-neutral-min .otp__wrapper--individual .otp__cell:focus-visible {
-  @apply ring-1 ring-offset-2 ring-seablue-500 border-2 border-seablue-500
-         dark:ring-seablue-400 dark:border-seablue-400;
+  @apply ring-1 ring-offset-2 ring-seablue-500-dark-400 border-2 border-seablue-500-dark-400;
 }
 
 /* Continuous focus — recolor inner dividers to match focused wrapper border.
    Keeps divider colour in sync with the support-colour border swap. */
 .aegov-otp.otp-variant-primary .otp__wrapper--continuous:has(.otp__cell:focus-visible) .otp__divider {
-  @apply bg-primary-support-500 dark:bg-primary-support-400;
+  @apply bg-primary-support-500-dark-400;
 }
 .aegov-otp.otp-variant-secondary .otp__wrapper--continuous:has(.otp__cell:focus-visible) .otp__divider {
-  @apply bg-secondary-support-500 dark:bg-secondary-support-400;
+  @apply bg-secondary-support-500-dark-400;
 }
 .aegov-otp.otp-variant-neutral-max .otp__wrapper--continuous:has(.otp__cell:focus-visible) .otp__divider,
 .aegov-otp.otp-variant-neutral-min .otp__wrapper--continuous:has(.otp__cell:focus-visible) .otp__divider {
-  @apply bg-seablue-500 dark:bg-seablue-400;
+  @apply bg-seablue-500-dark-400;
 }
 
 /* Continuous focus — mark the focused cell itself (WCAG 2.4.7, DS-A11Y-otp-05).
@@ -146,17 +143,14 @@
    used so the cell size never changes; forced colours drop shadows and
    backgrounds, so they get an inset outline instead (below). */
 .aegov-otp.otp-variant-primary .otp__wrapper--continuous .otp__cell:focus-visible {
-  @apply bg-primary-support-50 shadow-[inset_0_-3px_0_0_var(--color-primary-support-500)]
-         dark:bg-aeblack-700 dark:shadow-[inset_0_-3px_0_0_var(--color-primary-support-400)];
+  @apply bg-primary-support-50-dark-aeblack-700 shadow-[inset_0_-3px_0_0_var(--aegov-primary-support-500-dark-400,var(--color-primary-support-500))];
 }
 .aegov-otp.otp-variant-secondary .otp__wrapper--continuous .otp__cell:focus-visible {
-  @apply bg-secondary-support-50 shadow-[inset_0_-3px_0_0_var(--color-secondary-support-500)]
-         dark:bg-aeblack-700 dark:shadow-[inset_0_-3px_0_0_var(--color-secondary-support-400)];
+  @apply bg-secondary-support-50-dark-aeblack-700 shadow-[inset_0_-3px_0_0_var(--aegov-secondary-support-500-dark-400,var(--color-secondary-support-500))];
 }
 .aegov-otp.otp-variant-neutral-max .otp__wrapper--continuous .otp__cell:focus-visible,
 .aegov-otp.otp-variant-neutral-min .otp__wrapper--continuous .otp__cell:focus-visible {
-  @apply bg-seablue-50 shadow-[inset_0_-3px_0_0_var(--color-seablue-500)]
-         dark:bg-aeblack-700 dark:shadow-[inset_0_-3px_0_0_var(--color-seablue-400)];
+  @apply bg-seablue-50-dark-aeblack-700 shadow-[inset_0_-3px_0_0_var(--aegov-seablue-500-dark-400,var(--color-seablue-500))];
 }
 
 @media (forced-colors: active) {
@@ -199,7 +193,7 @@
 /* (0,4,0), after the per-variant cell border (also (0,4,0)) so it wins —
    at (0,3,0) a disabled cell kept its variant border. */
 .aegov-otp .otp__wrapper--individual .otp__cell:disabled {
-  @apply border-aeblack-100 dark:border-aeblack-700;
+  @apply border-aeblack-100-dark-700;
 }
 
 /* ============================================
@@ -207,7 +201,7 @@
    ============================================ */
 
 .otp__wrapper--continuous:has(.otp__cell:disabled) {
-  @apply border-aeblack-100 dark:border-aeblack-700;
+  @apply border-aeblack-100-dark-700;
 }
 
 .otp__divider {
@@ -215,7 +209,7 @@
 }
 
 .otp__wrapper--continuous:has(.otp__cell:disabled) .otp__divider {
-  @apply bg-aeblack-200 dark:bg-aeblack-700;
+  @apply bg-aeblack-200-dark-700;
 }
 
 /* ============================================
@@ -256,31 +250,30 @@
 
 :host(.is-invalid) .aegov-otp .otp__wrapper--continuous,
 :host(.is-invalid) .aegov-otp .otp__wrapper--individual .otp__cell {
-  @apply border-aered-600 dark:border-aered-500;
+  @apply border-aered-600-dark-500;
 }
 
 :host(.is-invalid) .otp__divider {
-  @apply bg-aered-600 dark:bg-aered-500;
+  @apply bg-aered-600-dark-500;
 }
 
 :host(.is-invalid) .aegov-otp .otp__wrapper--continuous:has(.otp__cell:focus-visible),
 :host(.is-invalid) .aegov-otp .otp__wrapper--individual .otp__cell:focus-visible {
-  @apply ring-1 ring-offset-2 ring-aered-500 dark:ring-aered-400 border-2 border-aered-500 dark:border-aered-400;
+  @apply ring-1 ring-offset-2 ring-aered-500-dark-400 border-2 border-aered-500-dark-400;
 }
 
 :host(.is-invalid) .aegov-otp .otp__wrapper--continuous .otp__cell:focus-visible {
-  @apply bg-aered-50 shadow-[inset_0_-3px_0_0_var(--color-aered-500)]
-         dark:bg-aeblack-700 dark:shadow-[inset_0_-3px_0_0_var(--color-aered-400)];
+  @apply bg-aered-50-dark-aeblack-700 shadow-[inset_0_-3px_0_0_var(--aegov-aered-500-dark-400,var(--color-aered-500))];
 }
 
 :host(.is-invalid) .otp__wrapper--continuous:has(.otp__cell:focus-visible) .otp__divider {
-  @apply bg-aered-500 dark:bg-aered-400;
+  @apply bg-aered-500-dark-400;
 }
 
 .aegov-otp__error {
-  @apply text-sm text-aered-600 mt-1.5 flex items-start gap-1.5 leading-snug dark:text-aered-400;
+  @apply text-sm text-aered-600-dark-400 mt-1.5 flex items-start gap-1.5 leading-snug;
 }
 
 .aegov-otp__hint {
-  @apply text-sm text-aeblack-600 mt-1.5 leading-snug dark:text-aeblack-300;
+  @apply text-sm text-aeblack-600-dark-300 mt-1.5 leading-snug;
 }

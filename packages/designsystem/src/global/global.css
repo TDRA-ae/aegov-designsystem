@@ -178,7 +178,147 @@ unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+
     --aegov-scrollbar-thumb-hover: var(--color-aeblack-500);
     --aegov-tooltip-bg: var(--color-whitely-100);
     --aegov-tooltip-text: var(--color-aeblack-900);
+    /* Pinned aegov-header bar: dark page surface instead of translucent
+       white. Internal defaults; the public hooks --aegov-header-stuck-bg and
+       --aegov-header-stuck-bg-fallback still win when a site sets them. */
+    --aegov-header-stuck-bg-default: color-mix(in oklab, var(--color-aeblack-900) 70%, transparent);
+    --aegov-header-stuck-bg-fallback-default: var(--color-aeblack-900);
   }
+
+  /* aegov:mode-pairs:start */
+  /* Dark values of the light and dark colour pairs used inside shadow DOM
+     components. Internal: not public API, names and values can change in any
+     release. The name says what the variable holds: --aegov-primary-600-dark-400
+     is primary-600 in light mode and primary-400 in dark mode (a last number
+     such as -900-30 is an opacity: primary-900 at 30%). Only the dark value is
+     set here. The light value is the fallback inside each component, see
+     component-mode-pairs.css in the package root.
+
+     The values are set on .dark and again on each component that reads them.
+     A var() is worked out on the element that declares it, so with .dark
+     alone a brand colour set lower down (a section with its own
+     --color-primary-*, or a style on one component) would not reach the dark
+     values. Declared on the component, they pick up the colours in force
+     there. The list is checked by mode-pairs.spec.ts. */
+  .dark,
+  .dark :where(aegov-blockquote, aegov-button, aegov-checkbox, aegov-checkbox-group, aegov-datepicker, aegov-fileupload, aegov-input, aegov-link, aegov-otp, aegov-radio, aegov-radio-group, aegov-range, aegov-select, aegov-textarea, aegov-toggle) {
+    --aegov-primary-50-dark-900-30: color-mix(in oklab, var(--color-primary-900) 30%, transparent);
+    --aegov-primary-50-dark-900-40: color-mix(in oklab, var(--color-primary-900) 40%, transparent);
+    --aegov-primary-50-dark-primary-support-400: var(--color-primary-support-400);
+    --aegov-primary-100-dark-900-50: color-mix(in oklab, var(--color-primary-900) 50%, transparent);
+    --aegov-primary-100-dark-900-60: color-mix(in oklab, var(--color-primary-900) 60%, transparent);
+    --aegov-primary-200-dark-800: var(--color-primary-800);
+    --aegov-primary-200-dark-900-70: color-mix(in oklab, var(--color-primary-900) 70%, transparent);
+    --aegov-primary-500-dark-400: var(--color-primary-400);
+    --aegov-primary-600-dark-300: var(--color-primary-300);
+    --aegov-primary-600-dark-400: var(--color-primary-400);
+    --aegov-primary-600-dark-500: var(--color-primary-500);
+    --aegov-primary-600-dark-700: var(--color-primary-700);
+    --aegov-primary-700-dark-200: var(--color-primary-200);
+    --aegov-primary-700-dark-300: var(--color-primary-300);
+    --aegov-primary-700-dark-400: var(--color-primary-400);
+    --aegov-primary-800-dark-100: var(--color-primary-100);
+    --aegov-primary-800-dark-200: var(--color-primary-200);
+    --aegov-primary-900-dark-50: var(--color-primary-50);
+    --aegov-primary-900-dark-whitely-100: var(--color-whitely-100);
+    --aegov-primary-950-dark-100: var(--color-primary-100);
+    --aegov-primary-support-50-dark-aeblack-700: var(--color-aeblack-700);
+    --aegov-primary-support-500-dark-400: var(--color-primary-support-400);
+    --aegov-secondary-50-dark-900-30: color-mix(in oklab, var(--color-secondary-900) 30%, transparent);
+    --aegov-secondary-50-dark-900-40: color-mix(in oklab, var(--color-secondary-900) 40%, transparent);
+    --aegov-secondary-50-dark-secondary-support-400: var(--color-secondary-support-400);
+    --aegov-secondary-100-dark-900-50: color-mix(in oklab, var(--color-secondary-900) 50%, transparent);
+    --aegov-secondary-100-dark-900-60: color-mix(in oklab, var(--color-secondary-900) 60%, transparent);
+    --aegov-secondary-200-dark-900-70: color-mix(in oklab, var(--color-secondary-900) 70%, transparent);
+    --aegov-secondary-500-dark-400: var(--color-secondary-400);
+    --aegov-secondary-600-dark-400: var(--color-secondary-400);
+    --aegov-secondary-600-dark-500: var(--color-secondary-500);
+    --aegov-secondary-600-dark-700: var(--color-secondary-700);
+    --aegov-secondary-700-dark-200: var(--color-secondary-200);
+    --aegov-secondary-700-dark-300: var(--color-secondary-300);
+    --aegov-secondary-700-dark-400: var(--color-secondary-400);
+    --aegov-secondary-800-dark-100: var(--color-secondary-100);
+    --aegov-secondary-800-dark-200: var(--color-secondary-200);
+    --aegov-secondary-800-dark-600: var(--color-secondary-600);
+    --aegov-secondary-900-dark-50: var(--color-secondary-50);
+    --aegov-secondary-900-dark-whitely-100: var(--color-whitely-100);
+    --aegov-secondary-support-50-dark-aeblack-700: var(--color-aeblack-700);
+    --aegov-secondary-support-500-dark-400: var(--color-secondary-support-400);
+    --aegov-aeblack-50-dark-700: var(--color-aeblack-700);
+    --aegov-aeblack-50-dark-800: var(--color-aeblack-800);
+    --aegov-aeblack-50-dark-900: var(--color-aeblack-900);
+    --aegov-aeblack-100-dark-700: var(--color-aeblack-700);
+    --aegov-aeblack-100-dark-800: var(--color-aeblack-800);
+    --aegov-aeblack-100-dark-900: var(--color-aeblack-900);
+    --aegov-aeblack-200-dark-500: var(--color-aeblack-500);
+    --aegov-aeblack-200-dark-600: var(--color-aeblack-600);
+    --aegov-aeblack-200-dark-700: var(--color-aeblack-700);
+    --aegov-aeblack-300-dark-400: var(--color-aeblack-400);
+    --aegov-aeblack-300-dark-500: var(--color-aeblack-500);
+    --aegov-aeblack-300-dark-600: var(--color-aeblack-600);
+    --aegov-aeblack-400-dark-500: var(--color-aeblack-500);
+    --aegov-aeblack-400-dark-600: var(--color-aeblack-600);
+    --aegov-aeblack-400-dark-700: var(--color-aeblack-700);
+    --aegov-aeblack-500-dark-300: var(--color-aeblack-300);
+    --aegov-aeblack-500-dark-400: var(--color-aeblack-400);
+    --aegov-aeblack-600-dark-100: var(--color-aeblack-100);
+    --aegov-aeblack-600-dark-200: var(--color-aeblack-200);
+    --aegov-aeblack-600-dark-300: var(--color-aeblack-300);
+    --aegov-aeblack-600-dark-500: var(--color-aeblack-500);
+    --aegov-aeblack-700-dark-100: var(--color-aeblack-100);
+    --aegov-aeblack-700-dark-200: var(--color-aeblack-200);
+    --aegov-aeblack-700-dark-300: var(--color-aeblack-300);
+    --aegov-aeblack-700-dark-whitely-50: var(--color-whitely-50);
+    --aegov-aeblack-800-dark-200: var(--color-aeblack-200);
+    --aegov-aeblack-800-dark-300: var(--color-aeblack-300);
+    --aegov-aeblack-800-dark-500: var(--color-aeblack-500);
+    --aegov-aeblack-800-dark-600: var(--color-aeblack-600);
+    --aegov-aeblack-800-dark-whitely-100: var(--color-whitely-100);
+    --aegov-aeblack-900-dark-100: var(--color-aeblack-100);
+    --aegov-aeblack-900-dark-200: var(--color-aeblack-200);
+    --aegov-aeblack-900-dark-300: var(--color-aeblack-300);
+    --aegov-aeblack-900-dark-whitely-50: var(--color-whitely-50);
+    --aegov-aeblack-900-dark-whitely-100: var(--color-whitely-100);
+    --aegov-aeblack-950-dark-300: var(--color-aeblack-300);
+    --aegov-aeblack-950-dark-whitely-100: var(--color-whitely-100);
+    --aegov-whitely-50-dark-aeblack-800: var(--color-aeblack-800);
+    --aegov-whitely-100-dark-aeblack-700: var(--color-aeblack-700);
+    --aegov-whitely-200-dark-aeblack-600: var(--color-aeblack-600);
+    --aegov-whitely-200-dark-aeblack-700: var(--color-aeblack-700);
+    --aegov-whitely-300-dark-aeblack-600: var(--color-aeblack-600);
+    --aegov-whitely-500-dark-aeblack-500: var(--color-aeblack-500);
+    --aegov-white-dark-aeblack-800: var(--color-aeblack-800);
+    --aegov-white-dark-aeblack-900: var(--color-aeblack-900);
+    --aegov-aered-50-dark-900-30: color-mix(in oklab, var(--color-aered-900) 30%, transparent);
+    --aegov-aered-50-dark-900-40: color-mix(in oklab, var(--color-aered-900) 40%, transparent);
+    --aegov-aered-50-dark-950: var(--color-aered-950);
+    --aegov-aered-50-dark-aeblack-700: var(--color-aeblack-700);
+    --aegov-aered-100-dark-900-50: color-mix(in oklab, var(--color-aered-900) 50%, transparent);
+    --aegov-aered-100-dark-900-60: color-mix(in oklab, var(--color-aered-900) 60%, transparent);
+    --aegov-aered-200-dark-900-70: color-mix(in oklab, var(--color-aered-900) 70%, transparent);
+    --aegov-aered-500-dark-400: var(--color-aered-400);
+    --aegov-aered-600-dark-200: var(--color-aered-200);
+    --aegov-aered-600-dark-300: var(--color-aered-300);
+    --aegov-aered-600-dark-400: var(--color-aered-400);
+    --aegov-aered-600-dark-500: var(--color-aered-500);
+    --aegov-aered-700-dark-200: var(--color-aered-200);
+    --aegov-aered-700-dark-300: var(--color-aered-300);
+    --aegov-aered-700-dark-400: var(--color-aered-400);
+    --aegov-aered-800-dark-100: var(--color-aered-100);
+    --aegov-aered-800-dark-200: var(--color-aered-200);
+    --aegov-aered-900-dark-50: var(--color-aered-50);
+    --aegov-aegreen-600-dark-400: var(--color-aegreen-400);
+    --aegov-seablue-50-dark-aeblack-700: var(--color-aeblack-700);
+    --aegov-seablue-500-dark-400: var(--color-seablue-400);
+    --aegov-camel-600-dark-400: var(--color-camel-400);
+    --aegov-primary-100-dark-800: var(--color-primary-800);
+    --aegov-secondary-100-dark-800: var(--color-secondary-800);
+    --aegov-aered-100-dark-800: var(--color-aered-800);
+    --aegov-primary-500-dark-700: var(--color-primary-700);
+    --aegov-secondary-500-dark-700: var(--color-secondary-700);
+    --aegov-aeblack-700-dark-600: var(--color-aeblack-600);
+  }
+  /* aegov:mode-pairs:end */
 
   * {
     box-sizing: border-box;
@@ -269,7 +409,7 @@ unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+
      outline is what makes the indicator stand out from the page (6.2:1 on
      white; the gold alone was 2.65:1, A11Y-FINAL-03). */
   a {
-    @apply inline-flex items-center align-middle gap-2 text-primary-600 bg-transparent hover:text-primary-500 hover:underline-offset-2 hover:underline decoration-2 focus-visible:outline-primary-support-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:rounded-md dark:text-primary-400 dark:hover:text-primary-300 dark:focus-visible:outline-primary-support-500;
+    @apply inline-flex items-center align-middle gap-2 text-primary-600 bg-transparent hover:text-primary-700 hover:underline-offset-2 hover:underline decoration-2 focus-visible:outline-primary-support-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:rounded-md dark:text-primary-400 dark:hover:text-primary-300 dark:focus-visible:outline-primary-support-500;
   }
 
   /* The gold fill is for text links only. A link that is a whole card, image
@@ -291,6 +431,21 @@ unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+
     [class~="inset-0"]
   ))) {
     @apply focus-visible:bg-primary-support-400 focus-visible:text-primary-support-950! focus-visible:no-underline focus-visible:decoration-0 dark:focus-visible:bg-primary-support-700 dark:focus-visible:text-primary-support-50! dark:focus-visible:decoration-primary-support-100;
+  }
+
+  /* A link drawn as a button (aegov-link with a variant) keeps the button's own
+     focus fill, support-400, in dark mode too. The dark text colour above is
+     made for the darker support-700 fill of a text link and was 2.6:1 on it.
+     Such a link keeps the dark text it has in light mode. */
+  a.aegov-btn {
+    @apply dark:focus-visible:text-primary-support-950!;
+  }
+
+  /* A solid toast is dark in light mode and light in dark mode, so a link in
+     its message takes the link colours of the other mode. With the page's own
+     link colours it was 3.69:1 in light mode and 2.56:1 in dark mode. */
+  .toast--solid a:not(.aegov-btn) {
+    @apply text-primary-400 hover:text-primary-300 dark:text-primary-700 dark:hover:text-primary-800;
   }
 
   /* A card link that fills a container which clips its overflow (an
