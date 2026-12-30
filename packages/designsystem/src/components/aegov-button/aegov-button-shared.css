@@ -119,27 +119,42 @@
 
 .btn-primary {
   /* Focus ring matches the variant's identity colour */
-  @apply outline-primary-600 dark:outline-primary-500;
+  @apply outline-primary-600-dark-500;
+  /* Solid looks the same in light and dark mode: primary-600, hover 700,
+     active 800. The lighter dark-mode fills this had before (primary-500,
+     hover 400) measured 3.39:1 against the primary-50 label; 50 on 600 is the
+     pair every theme scale is built to pass (4.5:1). Same reason as the
+     secondary note below. */
   &.btn-solid {
-    @apply bg-primary-600 hover:bg-primary-700 border-primary-600 hover:border-primary-700 focus-visible:bg-primary-support-400 hover:focus-visible:bg-primary-support-400 focus-visible:text-primary-support-950 hover:focus-visible:text-primary-support-950 focus-visible:border-primary-support-400 hover:focus-visible:border-primary-support-400 text-primary-50
-           dark:bg-primary-500 dark:hover:bg-primary-400 dark:border-primary-500 dark:hover:border-primary-400 dark:focus-visible:bg-primary-support-400 dark:hover:focus-visible:bg-primary-support-400 dark:focus-visible:text-primary-support-950 dark:hover:focus-visible:text-primary-support-950 dark:focus-visible:border-primary-support-400 dark:hover:focus-visible:border-primary-support-400 dark:text-primary-50;
+    @apply bg-primary-600 hover:bg-primary-700 border-primary-600
+           hover:border-primary-700 focus-visible:bg-primary-support-400
+           hover:focus-visible:bg-primary-support-400 focus-visible:text-primary-support-950
+           hover:focus-visible:text-primary-support-950 focus-visible:border-primary-support-400
+           hover:focus-visible:border-primary-support-400 text-primary-50;
   }
   &.btn-outline {
-    @apply text-primary-600 hover:bg-primary-50 hover:text-primary-700 border-primary-600 hover:border-primary-700 focus-visible:border-primary-50 hover:focus-visible:border-primary-50 focus-visible:bg-primary-support-400 hover:focus-visible:bg-primary-support-400 focus-visible:text-primary-support-950 hover:focus-visible:text-primary-support-950
-           dark:text-primary-400 dark:hover:bg-primary-900/30 dark:hover:text-primary-300 dark:border-primary-400 dark:hover:border-primary-300 dark:focus-visible:border-primary-support-400 dark:hover:focus-visible:border-primary-support-400 dark:focus-visible:bg-primary-support-400 dark:hover:focus-visible:bg-primary-support-400 dark:focus-visible:text-primary-support-950 dark:hover:focus-visible:text-primary-support-950;
+    @apply text-primary-600-dark-400 hover:bg-primary-50-dark-900-30 hover:text-primary-700-dark-300
+           border-primary-600-dark-400 hover:border-primary-700-dark-300
+           focus-visible:border-primary-50-dark-primary-support-400
+           hover:focus-visible:border-primary-50-dark-primary-support-400 focus-visible:bg-primary-support-400
+           hover:focus-visible:bg-primary-support-400 focus-visible:text-primary-support-950
+           hover:focus-visible:text-primary-support-950;
   }
   &.btn-soft {
-    @apply bg-primary-50 hover:bg-primary-100 text-primary-700 hover:text-primary-800 focus-visible:bg-primary-support-400 hover:focus-visible:bg-primary-support-400 focus-visible:text-primary-support-950 hover:focus-visible:text-primary-support-950
-           dark:bg-primary-900/40 dark:hover:bg-primary-900/60 dark:text-primary-200 dark:hover:text-primary-100 dark:focus-visible:bg-primary-support-400 dark:hover:focus-visible:bg-primary-support-400 dark:focus-visible:text-primary-support-950 dark:hover:focus-visible:text-primary-support-950;
+    @apply bg-primary-50-dark-900-40 hover:bg-primary-100-dark-900-60 text-primary-700-dark-200
+           hover:text-primary-800-dark-100 focus-visible:bg-primary-support-400
+           hover:focus-visible:bg-primary-support-400 focus-visible:text-primary-support-950
+           hover:focus-visible:text-primary-support-950;
   }
   &.btn-link {
-    @apply text-primary-600 hover:text-primary-700 focus-visible:bg-primary-support-400 hover:focus-visible:bg-primary-support-400 focus-visible:text-primary-support-950 hover:focus-visible:text-primary-support-950
-           dark:text-primary-400 dark:hover:text-primary-300 dark:focus-visible:bg-primary-support-400 dark:hover:focus-visible:bg-primary-support-400 dark:focus-visible:text-primary-support-950 dark:hover:focus-visible:text-primary-support-950;
+    @apply text-primary-600-dark-400 hover:text-primary-700-dark-300 focus-visible:bg-primary-support-400
+           hover:focus-visible:bg-primary-support-400 focus-visible:text-primary-support-950
+           hover:focus-visible:text-primary-support-950;
   }
 }
 
 .btn-secondary {
-  @apply outline-secondary-600 dark:outline-secondary-500;
+  @apply outline-secondary-600-dark-500;
   /* dark:bg/border deliberately reuse secondary-600, not secondary-500 —
      secondary-500 only measures ~3.2:1 against secondary-50 text (confirmed
      via canvas-readback), and secondary-500 is used far too widely elsewhere
@@ -150,81 +165,108 @@
      (700) to match the light-mode direction, since a lighter hover would
      have needed secondary-500 (still failing) or lighter. */
   &.btn-solid {
-    @apply bg-secondary-600 hover:bg-secondary-700 border-secondary-600 hover:border-secondary-700 focus-visible:bg-secondary-support-400 hover:focus-visible:bg-secondary-support-400 focus-visible:text-secondary-support-950 hover:focus-visible:text-secondary-support-950 focus-visible:border-secondary-support-400 hover:focus-visible:border-secondary-support-400 text-secondary-50
-           dark:bg-secondary-600 dark:hover:bg-secondary-700 dark:border-secondary-600 dark:hover:border-secondary-700 dark:focus-visible:bg-secondary-support-400 dark:hover:focus-visible:bg-secondary-support-400 dark:focus-visible:text-secondary-support-950 dark:hover:focus-visible:text-secondary-support-950 dark:focus-visible:border-secondary-support-400 dark:hover:focus-visible:border-secondary-support-400 dark:text-secondary-50;
+    @apply bg-secondary-600 hover:bg-secondary-700 border-secondary-600 hover:border-secondary-700
+           focus-visible:bg-secondary-support-400 hover:focus-visible:bg-secondary-support-400
+           focus-visible:text-secondary-support-950 hover:focus-visible:text-secondary-support-950
+           focus-visible:border-secondary-support-400 hover:focus-visible:border-secondary-support-400 text-secondary-50;
   }
   &.btn-outline {
-    @apply text-secondary-600 hover:bg-secondary-50 hover:text-secondary-700 border-secondary-600 hover:border-secondary-700 focus-visible:border-secondary-50 hover:focus-visible:border-secondary-50 focus-visible:bg-secondary-support-400 hover:focus-visible:bg-secondary-support-400 focus-visible:text-secondary-support-950 hover:focus-visible:text-secondary-support-950
-           dark:text-secondary-400 dark:hover:bg-secondary-900/30 dark:hover:text-secondary-300 dark:border-secondary-400 dark:hover:border-secondary-300 dark:focus-visible:border-secondary-support-400 dark:hover:focus-visible:border-secondary-support-400 dark:focus-visible:bg-secondary-support-400 dark:hover:focus-visible:bg-secondary-support-400 dark:focus-visible:text-secondary-support-950 dark:hover:focus-visible:text-secondary-support-950;
+    @apply text-secondary-600-dark-400 hover:bg-secondary-50-dark-900-30 hover:text-secondary-700-dark-300
+           border-secondary-600-dark-400 hover:border-secondary-700-dark-300
+           focus-visible:border-secondary-50-dark-secondary-support-400
+           hover:focus-visible:border-secondary-50-dark-secondary-support-400 focus-visible:bg-secondary-support-400
+           hover:focus-visible:bg-secondary-support-400 focus-visible:text-secondary-support-950
+           hover:focus-visible:text-secondary-support-950;
   }
   &.btn-soft {
-    @apply bg-secondary-50 hover:bg-secondary-100 text-secondary-700 hover:text-secondary-800 focus-visible:bg-secondary-support-400 hover:focus-visible:bg-secondary-support-400 focus-visible:text-secondary-support-950 hover:focus-visible:text-secondary-support-950
-           dark:bg-secondary-900/40 dark:hover:bg-secondary-900/60 dark:text-secondary-200 dark:hover:text-secondary-100 dark:focus-visible:bg-secondary-support-400 dark:hover:focus-visible:bg-secondary-support-400 dark:focus-visible:text-secondary-support-950 dark:hover:focus-visible:text-secondary-support-950;
+    @apply bg-secondary-50-dark-900-40 hover:bg-secondary-100-dark-900-60 text-secondary-700-dark-200
+           hover:text-secondary-800-dark-100 focus-visible:bg-secondary-support-400
+           hover:focus-visible:bg-secondary-support-400 focus-visible:text-secondary-support-950
+           hover:focus-visible:text-secondary-support-950;
   }
   &.btn-link {
-    @apply text-secondary-600 hover:text-secondary-700 focus-visible:bg-secondary-support-400 hover:focus-visible:bg-secondary-support-400 focus-visible:text-secondary-support-950 hover:focus-visible:text-secondary-support-950
-           dark:text-secondary-400 dark:hover:text-secondary-300 dark:focus-visible:bg-secondary-support-400 dark:hover:focus-visible:bg-secondary-support-400 dark:focus-visible:text-secondary-support-950 dark:hover:focus-visible:text-secondary-support-950;
+    @apply text-secondary-600-dark-400 hover:text-secondary-700-dark-300 focus-visible:bg-secondary-support-400
+           hover:focus-visible:bg-secondary-support-400 focus-visible:text-secondary-support-950
+           hover:focus-visible:text-secondary-support-950;
   }
 }
 
 .btn-neutral-max {
-  @apply outline-aeblack-800 dark:outline-aeblack-200;
+  @apply outline-aeblack-800-dark-200;
   &.btn-solid {
-    @apply bg-aeblack-800 hover:bg-aeblack-700 border-aeblack-800 hover:border-aeblack-700 focus-visible:bg-seablue-400! hover:focus-visible:bg-seablue-400! focus-visible:text-seablue-950! hover:focus-visible:text-seablue-950! focus-visible:border-seablue-400! hover:focus-visible:border-seablue-400! text-aeblack-50
-           dark:bg-aeblack-200 dark:hover:bg-aeblack-100 dark:border-aeblack-200 dark:hover:border-aeblack-100 dark:focus-visible:bg-seablue-400! dark:hover:focus-visible:bg-seablue-400! dark:focus-visible:text-seablue-950! dark:hover:focus-visible:text-seablue-950! dark:focus-visible:border-seablue-400! dark:hover:focus-visible:border-seablue-400! dark:text-aeblack-900;
+    @apply bg-aeblack-800-dark-200 hover:bg-aeblack-700-dark-100 border-aeblack-800-dark-200
+           hover:border-aeblack-700-dark-100 focus-visible:bg-seablue-400! hover:focus-visible:bg-seablue-400!
+           focus-visible:text-seablue-950! hover:focus-visible:text-seablue-950! focus-visible:border-seablue-400!
+           hover:focus-visible:border-seablue-400! text-aeblack-50-dark-900;
   }
   &.btn-outline {
-    @apply text-aeblack-800 hover:bg-aeblack-50 hover:text-aeblack-900 border-aeblack-800 hover:border-aeblack-900 focus-visible:border-aeblack-50 hover:focus-visible:border-aeblack-50 focus-visible:bg-seablue-400 hover:focus-visible:bg-seablue-400 focus-visible:text-seablue-950 hover:focus-visible:text-seablue-950
-           dark:text-whitely-100 dark:hover:bg-aeblack-800 dark:hover:text-whitely-50 dark:border-aeblack-300 dark:hover:border-aeblack-200 dark:focus-visible:border-aeblack-700 dark:hover:focus-visible:border-aeblack-700 dark:focus-visible:bg-seablue-400 dark:hover:focus-visible:bg-seablue-400 dark:focus-visible:text-seablue-950 dark:hover:focus-visible:text-seablue-950;
+    @apply text-aeblack-800-dark-whitely-100 hover:bg-aeblack-50-dark-800 hover:text-aeblack-900-dark-whitely-50
+           border-aeblack-800-dark-300 hover:border-aeblack-900-dark-200 focus-visible:border-aeblack-50-dark-700
+           hover:focus-visible:border-aeblack-50-dark-700 focus-visible:bg-seablue-400 hover:focus-visible:bg-seablue-400
+           focus-visible:text-seablue-950 hover:focus-visible:text-seablue-950;
   }
   &.btn-soft {
-    @apply bg-aeblack-50 hover:bg-aeblack-100 text-aeblack-800 hover:text-aeblack-900 focus-visible:bg-seablue-400 hover:focus-visible:bg-seablue-400 focus-visible:text-seablue-950 hover:focus-visible:text-seablue-950
-           dark:bg-aeblack-800 dark:hover:bg-aeblack-700 dark:text-whitely-100 dark:hover:text-whitely-50 dark:focus-visible:bg-seablue-400 dark:hover:focus-visible:bg-seablue-400 dark:focus-visible:text-seablue-950 dark:hover:focus-visible:text-seablue-950;
+    @apply bg-aeblack-50-dark-800 hover:bg-aeblack-100-dark-700 text-aeblack-800-dark-whitely-100
+           hover:text-aeblack-900-dark-whitely-50 focus-visible:bg-seablue-400 hover:focus-visible:bg-seablue-400
+           focus-visible:text-seablue-950 hover:focus-visible:text-seablue-950;
   }
   &.btn-link {
-    @apply text-aeblack-800 hover:text-aeblack-700 focus-visible:bg-seablue-400 hover:focus-visible:bg-seablue-400 focus-visible:text-seablue-950 hover:focus-visible:text-seablue-950
-           dark:text-whitely-100 dark:hover:text-whitely-50 dark:focus-visible:bg-seablue-400 dark:hover:focus-visible:bg-seablue-400 dark:focus-visible:text-seablue-950 dark:hover:focus-visible:text-seablue-950;
+    @apply text-aeblack-800-dark-whitely-100 hover:text-aeblack-700-dark-whitely-50 focus-visible:bg-seablue-400
+           hover:focus-visible:bg-seablue-400 focus-visible:text-seablue-950 hover:focus-visible:text-seablue-950;
   }
 }
 
 .btn-neutral-min {
   /* near-white bg → use a dark ring so it stays visible */
-  @apply outline-aeblack-800 dark:outline-aeblack-200;
+  @apply outline-aeblack-800-dark-200;
   &.btn-solid {
-    @apply bg-whitely-50 hover:bg-whitely-200 focus-visible:bg-seablue-400! hover:focus-visible:bg-seablue-400! focus-visible:text-seablue-950! hover:focus-visible:text-seablue-950! focus-visible:border-seablue-400! hover:focus-visible:border-seablue-400! text-aeblack-600 border-aeblack-100 hover:border-aeblack-200
-           dark:bg-aeblack-800 dark:hover:bg-aeblack-700 dark:focus-visible:bg-seablue-400! dark:hover:focus-visible:bg-seablue-400! dark:focus-visible:text-seablue-950! dark:hover:focus-visible:text-seablue-950! dark:focus-visible:border-seablue-400! dark:hover:focus-visible:border-seablue-400! dark:text-aeblack-200 dark:border-aeblack-700 dark:hover:border-aeblack-600;
+    @apply bg-whitely-50-dark-aeblack-800 hover:bg-whitely-200-dark-aeblack-700 focus-visible:bg-seablue-400!
+           hover:focus-visible:bg-seablue-400! focus-visible:text-seablue-950! hover:focus-visible:text-seablue-950!
+           focus-visible:border-seablue-400! hover:focus-visible:border-seablue-400! text-aeblack-600-dark-200
+           border-aeblack-100-dark-700 hover:border-aeblack-200-dark-600;
   }
   &.btn-outline {
-    @apply text-aeblack-500 hover:bg-whitely-200 hover:text-aeblack-600 border-aeblack-100 hover:border-aeblack-200 focus-visible:border-whitely-500 hover:focus-visible:border-whitely-500 focus-visible:bg-seablue-400 hover:focus-visible:bg-seablue-400 focus-visible:text-seablue-950 hover:focus-visible:text-seablue-950
-           dark:text-aeblack-300 dark:hover:bg-aeblack-700 dark:hover:text-aeblack-100 dark:border-aeblack-700 dark:hover:border-aeblack-500 dark:focus-visible:border-aeblack-500 dark:hover:focus-visible:border-aeblack-500 dark:focus-visible:bg-seablue-400 dark:hover:focus-visible:bg-seablue-400 dark:focus-visible:text-seablue-950 dark:hover:focus-visible:text-seablue-950;
+    @apply text-aeblack-500-dark-300 hover:bg-whitely-200-dark-aeblack-700 hover:text-aeblack-600-dark-100
+           border-aeblack-100-dark-700 hover:border-aeblack-200-dark-500
+           focus-visible:border-whitely-500-dark-aeblack-500 hover:focus-visible:border-whitely-500-dark-aeblack-500
+           focus-visible:bg-seablue-400 hover:focus-visible:bg-seablue-400 focus-visible:text-seablue-950
+           hover:focus-visible:text-seablue-950;
   }
   &.btn-soft {
-    @apply bg-whitely-50 hover:bg-whitely-200! text-aeblack-500 hover:text-aeblack-600 focus-visible:bg-seablue-400 hover:focus-visible:bg-seablue-400 focus-visible:text-seablue-950 hover:focus-visible:text-seablue-950
-           dark:bg-aeblack-800 dark:hover:bg-aeblack-700! dark:text-aeblack-300 dark:hover:text-aeblack-100 dark:focus-visible:bg-seablue-400 dark:hover:focus-visible:bg-seablue-400 dark:focus-visible:text-seablue-950 dark:hover:focus-visible:text-seablue-950;
+    @apply bg-whitely-50-dark-aeblack-800 hover:bg-whitely-200-dark-aeblack-700! text-aeblack-500-dark-300
+           hover:text-aeblack-600-dark-100 focus-visible:bg-seablue-400 hover:focus-visible:bg-seablue-400
+           focus-visible:text-seablue-950 hover:focus-visible:text-seablue-950;
   }
   &.btn-link {
-    @apply text-aeblack-500 hover:text-aeblack-600 focus-visible:bg-seablue-400 hover:focus-visible:bg-seablue-400 focus-visible:text-seablue-950 hover:focus-visible:text-seablue-950
-           dark:text-aeblack-300 dark:hover:text-aeblack-100 dark:focus-visible:bg-seablue-400 dark:hover:focus-visible:bg-seablue-400 dark:focus-visible:text-seablue-950 dark:hover:focus-visible:text-seablue-950;
+    @apply text-aeblack-500-dark-300 hover:text-aeblack-600-dark-100 focus-visible:bg-seablue-400
+           hover:focus-visible:bg-seablue-400 focus-visible:text-seablue-950 hover:focus-visible:text-seablue-950;
   }
 }
 
 .btn-danger {
-  @apply outline-aered-600 dark:outline-aered-500;
+  @apply outline-aered-600-dark-500;
+  /* Solid: same fills in light and dark mode, as for primary (aered-500 with
+     the aered-50 label measured 3.45:1). */
   &.btn-solid {
-    @apply bg-aered-600 hover:bg-aered-700 border-aered-600 hover:border-aered-700 focus-visible:bg-camel-400 hover:focus-visible:bg-camel-400 focus-visible:text-camel-950 hover:focus-visible:text-camel-950 focus-visible:border-camel-400 hover:focus-visible:border-camel-400 text-aered-50
-           dark:bg-aered-500 dark:hover:bg-aered-400 dark:border-aered-500 dark:hover:border-aered-400 dark:focus-visible:bg-camel-400 dark:hover:focus-visible:bg-camel-400 dark:focus-visible:text-camel-950 dark:hover:focus-visible:text-camel-950 dark:focus-visible:border-camel-400 dark:hover:focus-visible:border-camel-400 dark:text-aered-50;
+    @apply bg-aered-600 hover:bg-aered-700 border-aered-600 hover:border-aered-700
+           focus-visible:bg-camel-400 hover:focus-visible:bg-camel-400 focus-visible:text-camel-950
+           hover:focus-visible:text-camel-950 focus-visible:border-camel-400 hover:focus-visible:border-camel-400
+           text-aered-50;
   }
   &.btn-outline {
-    @apply text-aered-700 hover:bg-aered-50 hover:text-aered-700 border-aered-700 hover:border-aered-700 focus-visible:border-camel-600 hover:focus-visible:border-camel-600 focus-visible:bg-camel-400 hover:focus-visible:bg-camel-400 focus-visible:text-camel-950 hover:focus-visible:text-camel-950
-           dark:text-aered-300 dark:hover:bg-aered-900/30 dark:hover:text-aered-200 dark:border-aered-400 dark:hover:border-aered-300 dark:focus-visible:border-camel-400 dark:hover:focus-visible:border-camel-400 dark:focus-visible:bg-camel-400 dark:hover:focus-visible:bg-camel-400 dark:focus-visible:text-camel-950 dark:hover:focus-visible:text-camel-950;
+    @apply text-aered-700-dark-300 hover:bg-aered-50-dark-900-30 hover:text-aered-700-dark-200 border-aered-700-dark-400
+           hover:border-aered-700-dark-300 focus-visible:border-camel-600-dark-400
+           hover:focus-visible:border-camel-600-dark-400 focus-visible:bg-camel-400 hover:focus-visible:bg-camel-400
+           focus-visible:text-camel-950 hover:focus-visible:text-camel-950;
   }
   &.btn-soft {
-    @apply bg-aered-50 hover:bg-aered-100 text-aered-700 hover:text-aered-800 focus-visible:bg-camel-400 hover:focus-visible:bg-camel-400 focus-visible:text-camel-950 hover:focus-visible:text-camel-950
-           dark:bg-aered-900/40 dark:hover:bg-aered-900/60 dark:text-aered-200 dark:hover:text-aered-100 dark:focus-visible:bg-camel-400 dark:hover:focus-visible:bg-camel-400 dark:focus-visible:text-camel-950 dark:hover:focus-visible:text-camel-950;
+    @apply bg-aered-50-dark-900-40 hover:bg-aered-100-dark-900-60 text-aered-700-dark-200 hover:text-aered-800-dark-100
+           focus-visible:bg-camel-400 hover:focus-visible:bg-camel-400 focus-visible:text-camel-950
+           hover:focus-visible:text-camel-950;
   }
   &.btn-link {
-    @apply text-aered-700 hover:text-aered-600 focus-visible:bg-camel-400 hover:focus-visible:bg-camel-400 focus-visible:text-camel-950 hover:focus-visible:text-camel-950
-           dark:text-aered-300 dark:hover:text-aered-200 dark:focus-visible:bg-camel-400 dark:hover:focus-visible:bg-camel-400 dark:focus-visible:text-camel-950 dark:hover:focus-visible:text-camel-950;
+    @apply text-aered-700-dark-300 hover:text-aered-600-dark-200 focus-visible:bg-camel-400
+           hover:focus-visible:bg-camel-400 focus-visible:text-camel-950 hover:focus-visible:text-camel-950;
   }
 }
 
@@ -235,40 +277,43 @@
   ====================================================================
 */
 .btn-primary {
-  &.btn-solid   { @apply active:bg-primary-800 active:border-primary-800 dark:active:bg-primary-600 dark:active:border-primary-600; }
-  &.btn-outline { @apply active:bg-primary-100 active:text-primary-800 active:border-primary-800 dark:active:bg-primary-900/50 dark:active:text-primary-200 dark:active:border-primary-200; }
-  &.btn-soft    { @apply active:bg-primary-200 active:text-primary-900 dark:active:bg-primary-900/70 dark:active:text-primary-50; }
-  &.btn-link    { @apply active:text-primary-800 dark:active:text-primary-200; }
+  &.btn-solid   { @apply active:bg-primary-800 active:border-primary-800; }
+  &.btn-outline { @apply active:bg-primary-100-dark-900-50 active:text-primary-800-dark-200 active:border-primary-800-dark-200; }
+  &.btn-soft    { @apply active:bg-primary-200-dark-900-70 active:text-primary-900-dark-50; }
+  &.btn-link    { @apply active:text-primary-800-dark-200; }
 }
 .btn-secondary {
-  &.btn-solid   { @apply active:bg-secondary-800 active:border-secondary-800 dark:active:bg-secondary-600 dark:active:border-secondary-600; }
-  &.btn-outline { @apply active:bg-secondary-100 active:text-secondary-800 active:border-secondary-800 dark:active:bg-secondary-900/50 dark:active:text-secondary-200 dark:active:border-secondary-200; }
-  &.btn-soft    { @apply active:bg-secondary-200 active:text-secondary-900 dark:active:bg-secondary-900/70 dark:active:text-secondary-50; }
-  &.btn-link    { @apply active:text-secondary-800 dark:active:text-secondary-200; }
+  &.btn-solid   { @apply active:bg-secondary-800-dark-600 active:border-secondary-800-dark-600; }
+  &.btn-outline { @apply active:bg-secondary-100-dark-900-50 active:text-secondary-800-dark-200 active:border-secondary-800-dark-200; }
+  &.btn-soft    { @apply active:bg-secondary-200-dark-900-70 active:text-secondary-900-dark-50; }
+  &.btn-link    { @apply active:text-secondary-800-dark-200; }
 }
 .btn-danger {
-  &.btn-solid   { @apply active:bg-aered-800 active:border-aered-800 dark:active:bg-aered-600 dark:active:border-aered-600; }
-  &.btn-outline { @apply active:bg-aered-100 active:text-aered-800 active:border-aered-800 dark:active:bg-aered-900/50 dark:active:text-aered-200 dark:active:border-aered-200; }
-  &.btn-soft    { @apply active:bg-aered-200 active:text-aered-900 dark:active:bg-aered-900/70 dark:active:text-aered-50; }
-  &.btn-link    { @apply active:text-aered-800 dark:active:text-aered-200; }
+  &.btn-solid   { @apply active:bg-aered-800 active:border-aered-800; }
+  &.btn-outline { @apply active:bg-aered-100-dark-900-50 active:text-aered-800-dark-200 active:border-aered-800-dark-200; }
+  &.btn-soft    { @apply active:bg-aered-200-dark-900-70 active:text-aered-900-dark-50; }
+  &.btn-link    { @apply active:text-aered-800-dark-200; }
 }
 .btn-neutral-max {
-  &.btn-solid   { @apply active:bg-aeblack-900 active:border-aeblack-900 dark:active:bg-aeblack-300 dark:active:border-aeblack-300; }
-  &.btn-outline { @apply active:bg-aeblack-100 active:text-aeblack-900 active:border-aeblack-900 dark:active:bg-aeblack-700 dark:active:text-whitely-50 dark:active:border-aeblack-100; }
-  &.btn-soft    { @apply active:bg-aeblack-200 active:text-aeblack-900 dark:active:bg-aeblack-600 dark:active:text-whitely-50; }
-  &.btn-link    { @apply active:text-aeblack-900 dark:active:text-whitely-50; }
+  &.btn-solid   { @apply active:bg-aeblack-900-dark-300 active:border-aeblack-900-dark-300; }
+  &.btn-outline { @apply active:bg-aeblack-100-dark-700 active:text-aeblack-900-dark-whitely-50 active:border-aeblack-900-dark-100; }
+  &.btn-soft    { @apply active:bg-aeblack-200-dark-600 active:text-aeblack-900-dark-whitely-50; }
+  &.btn-link    { @apply active:text-aeblack-900-dark-whitely-50; }
 }
 .btn-neutral-min {
-  &.btn-solid   { @apply active:bg-whitely-300 active:text-aeblack-700 active:border-aeblack-300 dark:active:bg-aeblack-600 dark:active:text-aeblack-100 dark:active:border-aeblack-500; }
-  &.btn-outline { @apply active:bg-whitely-300 active:text-aeblack-600 active:border-aeblack-300 dark:active:bg-aeblack-600 dark:active:text-aeblack-100 dark:active:border-aeblack-400; }
-  &.btn-soft    { @apply active:bg-whitely-300 active:text-aeblack-600 dark:active:bg-aeblack-600 dark:active:text-aeblack-100; }
-  &.btn-link    { @apply active:text-aeblack-600 dark:active:text-aeblack-100; }
+  &.btn-solid   { @apply active:bg-whitely-300-dark-aeblack-600 active:text-aeblack-700-dark-100 active:border-aeblack-300-dark-500; }
+  &.btn-outline { @apply active:bg-whitely-300-dark-aeblack-600 active:text-aeblack-600-dark-100 active:border-aeblack-300-dark-400; }
+  &.btn-soft    { @apply active:bg-whitely-300-dark-aeblack-600 active:text-aeblack-600-dark-100; }
+  &.btn-link    { @apply active:text-aeblack-600-dark-100; }
 }
 
 /*
   ====================================================================
   GROUPED Button
   ====================================================================
+  The line between two grouped buttons has a dark value too: one step away
+  from the button's dark fill, like in light mode. (Solid primary, secondary
+  and danger keep 700 in both modes, as their fill is the same in both.)
 */
 .btn-grouped-horizontal {
   @apply rounded-none;
@@ -307,7 +352,7 @@
         @apply border-s-0;
       }
       &.btn-soft {
-        @apply border-s-primary-100 border-s;
+        @apply border-s-primary-100-dark-800 border-s;
       }
     }
     &.btn-secondary {
@@ -318,7 +363,7 @@
         @apply border-s-0;
       }
       &.btn-soft {
-        @apply border-s-secondary-100 border-s;
+        @apply border-s-secondary-100-dark-800 border-s;
       }
     }
     &.btn-danger {
@@ -329,29 +374,29 @@
         @apply border-s-0;
       }
       &.btn-soft {
-        @apply border-s-aered-100 border-s;
+        @apply border-s-aered-100-dark-800 border-s;
       }
     }
     &.btn-neutral-max {
       &.btn-solid {
-        @apply border-s-aeblack-900;
+        @apply border-s-aeblack-900-dark-300;
       }
       &.btn-outline {
         @apply border-s-0;
       }
       &.btn-soft {
-        @apply border-s-aeblack-100 border-s;
+        @apply border-s-aeblack-100-dark-700 border-s;
       }
     }
     &.btn-neutral-min {
       &.btn-solid {
-        @apply border-s-whitely-500;
+        @apply border-s-whitely-500-dark-aeblack-500;
       }
       &.btn-outline {
         @apply border-s-0;
       }
       &.btn-soft {
-        @apply border-s-whitely-100 border-s;
+        @apply border-s-whitely-100-dark-aeblack-700 border-s;
       }
     }
   }
@@ -364,7 +409,7 @@
         @apply border-s-0;
       }
       &.btn-soft {
-        @apply border-s-primary-100 border-s;
+        @apply border-s-primary-100-dark-800 border-s;
       }
     }
     &.btn-secondary {
@@ -375,7 +420,7 @@
         @apply border-s-0;
       }
       &.btn-soft {
-        @apply border-s-secondary-100 border-s;
+        @apply border-s-secondary-100-dark-800 border-s;
       }
     }
     &.btn-danger {
@@ -386,29 +431,29 @@
         @apply border-s-0;
       }
       &.btn-soft {
-        @apply border-s-aered-100 border-s;
+        @apply border-s-aered-100-dark-800 border-s;
       }
     }
     &.btn-neutral-max {
       &.btn-solid {
-        @apply border-s-aeblack-900;
+        @apply border-s-aeblack-900-dark-300;
       }
       &.btn-outline {
         @apply border-s-0;
       }
       &.btn-soft {
-        @apply border-s-aeblack-100 border-s;
+        @apply border-s-aeblack-100-dark-700 border-s;
       }
     }
     &.btn-neutral-min {
       &.btn-solid {
-        @apply border-s-whitely-500;
+        @apply border-s-whitely-500-dark-aeblack-500;
       }
       &.btn-outline {
         @apply border-s-0;
       }
       &.btn-soft {
-        @apply border-s-whitely-100 border-s;
+        @apply border-s-whitely-100-dark-aeblack-700 border-s;
       }
     }
   }
@@ -456,7 +501,7 @@
         @apply border-t-0;
       }
       &.btn-soft {
-        @apply border-t-primary-100 border-t;
+        @apply border-t-primary-100-dark-800 border-t;
       }
     }
     &.btn-secondary {
@@ -467,7 +512,7 @@
         @apply border-t-0;
       }
       &.btn-soft {
-        @apply border-t-secondary-100 border-t;
+        @apply border-t-secondary-100-dark-800 border-t;
       }
     }
     &.btn-danger {
@@ -478,29 +523,29 @@
         @apply border-t-0;
       }
       &.btn-soft {
-        @apply border-t-aered-100 border-t;
+        @apply border-t-aered-100-dark-800 border-t;
       }
     }
     &.btn-neutral-max {
       &.btn-solid {
-        @apply border-t-aeblack-900;
+        @apply border-t-aeblack-900-dark-300;
       }
       &.btn-outline {
         @apply border-t-0;
       }
       &.btn-soft {
-        @apply border-t-aeblack-100 border-t;
+        @apply border-t-aeblack-100-dark-700 border-t;
       }
     }
     &.btn-neutral-min {
       &.btn-solid {
-        @apply border-t-whitely-500;
+        @apply border-t-whitely-500-dark-aeblack-500;
       }
       &.btn-outline {
         @apply border-t-0;
       }
       &.btn-soft {
-        @apply border-t-whitely-100 border-t;
+        @apply border-t-whitely-100-dark-aeblack-700 border-t;
       }
     }
   }
@@ -513,7 +558,7 @@
         @apply border-t-0;
       }
       &.btn-soft {
-        @apply border-t-primary-100 border-t;
+        @apply border-t-primary-100-dark-800 border-t;
       }
     }
     &.btn-secondary {
@@ -524,7 +569,7 @@
         @apply border-t-0;
       }
       &.btn-soft {
-        @apply border-t-secondary-100 border-t;
+        @apply border-t-secondary-100-dark-800 border-t;
       }
     }
     &.btn-danger {
@@ -535,29 +580,29 @@
         @apply border-t-0;
       }
       &.btn-soft {
-        @apply border-t-aered-100 border-t;
+        @apply border-t-aered-100-dark-800 border-t;
       }
     }
     &.btn-neutral-max {
       &.btn-solid {
-        @apply border-t-aeblack-900;
+        @apply border-t-aeblack-900-dark-300;
       }
       &.btn-outline {
         @apply border-t-0;
       }
       &.btn-soft {
-        @apply border-t-aeblack-100 border-t;
+        @apply border-t-aeblack-100-dark-700 border-t;
       }
     }
     &.btn-neutral-min {
       &.btn-solid {
-        @apply border-t-whitely-500;
+        @apply border-t-whitely-500-dark-aeblack-500;
       }
       &.btn-outline {
         @apply border-t-0;
       }
       &.btn-soft {
-        @apply border-t-whitely-100 border-t;
+        @apply border-t-whitely-100-dark-aeblack-700 border-t;
       }
     }
   }

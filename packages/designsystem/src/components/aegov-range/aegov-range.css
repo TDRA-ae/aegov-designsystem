@@ -57,8 +57,7 @@
   /* 1px aeblack-400 edge: the unfilled track is 3.7:1 against the page
      (its aeblack-100 fill alone is 1.33:1) — WCAG 1.4.11, DS-A11Y-range-01.
      Like the grey border of a native range track; the fill covers it. */
-  @apply relative w-full rounded-full bg-aeblack-100 inset-ring-1 inset-ring-aeblack-400
-         dark:bg-aeblack-700 dark:inset-ring-aeblack-400;
+  @apply relative w-full rounded-full bg-aeblack-100-dark-700 inset-ring-1 inset-ring-aeblack-400;
 }
 
 .range--vertical .range__track {
@@ -74,10 +73,10 @@
   transition: left 0ms, width 0ms, bottom 0ms, height 0ms;
 }
 
-.aegov-range.range-variant-primary .range__fill     { @apply bg-primary-600 dark:bg-primary-500; }
-.aegov-range.range-variant-secondary .range__fill   { @apply bg-secondary-600 dark:bg-secondary-500; }
-.aegov-range.range-variant-neutral-max .range__fill { @apply bg-aeblack-800 dark:bg-aeblack-300; }
-.aegov-range.range-variant-neutral-min .range__fill { @apply bg-aeblack-400 dark:bg-aeblack-500; }
+.aegov-range.range-variant-primary .range__fill     { @apply bg-primary-600-dark-500; }
+.aegov-range.range-variant-secondary .range__fill   { @apply bg-secondary-600-dark-500; }
+.aegov-range.range-variant-neutral-max .range__fill { @apply bg-aeblack-800-dark-300; }
+.aegov-range.range-variant-neutral-min .range__fill { @apply bg-aeblack-400-dark-500; }
 
 .range--horizontal .range__fill {
   top: 0;
@@ -100,9 +99,8 @@
   /* 2px aeblack-500 border: the white thumb is 5.5:1 against the page and the
      pale track (it was 1.03:1, only a soft shadow) — DS-A11Y-range-01. One
      neutral colour, as the thumb doesn't change with the variant. */
-  @apply absolute inline-flex items-center justify-center rounded-full
-         bg-white cursor-pointer select-none
-         box-border border-2 border-aeblack-500 dark:border-aeblack-300;
+  @apply absolute inline-flex items-center justify-center rounded-full bg-white cursor-pointer select-none box-border
+         border-2 border-aeblack-500-dark-300;
   width: 24px;
   height: 24px;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.15), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
@@ -166,10 +164,12 @@
   font-size: 10px;
 }
 
-.aegov-range.range-variant-primary .range__thumb-value     { @apply text-primary-900 dark:text-primary-100; }
-.aegov-range.range-variant-secondary .range__thumb-value   { @apply text-secondary-900 dark:text-secondary-100; }
-.aegov-range.range-variant-neutral-max .range__thumb-value { @apply text-aeblack-900 dark:text-aeblack-900; }
-.aegov-range.range-variant-neutral-min .range__thumb-value { @apply text-aeblack-900 dark:text-aeblack-900; }
+/* Same colour in light and dark mode: the thumb is white in both. (The old
+   dark value, primary-100 / secondary-100, measured 1.19:1 on the white thumb.) */
+.aegov-range.range-variant-primary .range__thumb-value     { @apply text-primary-900; }
+.aegov-range.range-variant-secondary .range__thumb-value   { @apply text-secondary-900; }
+.aegov-range.range-variant-neutral-max .range__thumb-value { @apply text-aeblack-900; }
+.aegov-range.range-variant-neutral-min .range__thumb-value { @apply text-aeblack-900; }
 
 /* ========================================
    Tooltip — floating value above thumb
@@ -223,7 +223,7 @@
    ======================================== */
 .range__label-min,
 .range__label-max {
-  @apply text-xs text-aeblack-500 whitespace-nowrap select-none shrink-0 dark:text-aeblack-400;
+  @apply text-xs text-aeblack-500-dark-400 whitespace-nowrap select-none shrink-0;
   font-variant-numeric: tabular-nums;
 }
 
@@ -247,20 +247,20 @@
    before both inputs, so a plain `.range__thumb:has(~ .range__input:focus-visible)`
    matched both thumbs and drew the ring on the unfocused one too
    (WCAG 2.4.7, DS-A11Y-range-02). Range mode uses the paired rules below. */
-.aegov-range.range-variant-primary .range__thumb--single:has(~ .range__input:focus-visible)     { @apply outline-2 outline-offset-2 outline-primary-support-500 dark:outline-primary-support-400; }
-.aegov-range.range-variant-secondary .range__thumb--single:has(~ .range__input:focus-visible)   { @apply outline-2 outline-offset-2 outline-secondary-support-500 dark:outline-secondary-support-400; }
+.aegov-range.range-variant-primary .range__thumb--single:has(~ .range__input:focus-visible)     { @apply outline-2 outline-offset-2 outline-primary-support-500-dark-400; }
+.aegov-range.range-variant-secondary .range__thumb--single:has(~ .range__input:focus-visible)   { @apply outline-2 outline-offset-2 outline-secondary-support-500-dark-400; }
 .aegov-range.range-variant-neutral-max .range__thumb--single:has(~ .range__input:focus-visible),
-.aegov-range.range-variant-neutral-min .range__thumb--single:has(~ .range__input:focus-visible) { @apply outline-2 outline-offset-2 outline-seablue-500 dark:outline-seablue-400; }
+.aegov-range.range-variant-neutral-min .range__thumb--single:has(~ .range__input:focus-visible) { @apply outline-2 outline-offset-2 outline-seablue-500-dark-400; }
 
 /* Dual-mode thumb outline — pair low thumb with low input, high with high. */
 .aegov-range.range-variant-primary .range__thumb--low:has(~ .range__input--low:focus-visible),
-.aegov-range.range-variant-primary .range__thumb--high:has(~ .range__input--high:focus-visible)         { @apply outline-2 outline-offset-2 outline-primary-support-500 dark:outline-primary-support-400; }
+.aegov-range.range-variant-primary .range__thumb--high:has(~ .range__input--high:focus-visible)         { @apply outline-2 outline-offset-2 outline-primary-support-500-dark-400; }
 .aegov-range.range-variant-secondary .range__thumb--low:has(~ .range__input--low:focus-visible),
-.aegov-range.range-variant-secondary .range__thumb--high:has(~ .range__input--high:focus-visible)       { @apply outline-2 outline-offset-2 outline-secondary-support-500 dark:outline-secondary-support-400; }
+.aegov-range.range-variant-secondary .range__thumb--high:has(~ .range__input--high:focus-visible)       { @apply outline-2 outline-offset-2 outline-secondary-support-500-dark-400; }
 .aegov-range.range-variant-neutral-max .range__thumb--low:has(~ .range__input--low:focus-visible),
 .aegov-range.range-variant-neutral-max .range__thumb--high:has(~ .range__input--high:focus-visible),
 .aegov-range.range-variant-neutral-min .range__thumb--low:has(~ .range__input--low:focus-visible),
-.aegov-range.range-variant-neutral-min .range__thumb--high:has(~ .range__input--high:focus-visible)     { @apply outline-2 outline-offset-2 outline-seablue-500 dark:outline-seablue-400; }
+.aegov-range.range-variant-neutral-min .range__thumb--high:has(~ .range__input--high:focus-visible)     { @apply outline-2 outline-offset-2 outline-seablue-500-dark-400; }
 
 /* Vertical native input — use writing-mode (spec-compliant, replaces deprecated -webkit-appearance: slider-vertical).
    direction: rtl puts the native minimum at the bottom, matching the drawn
@@ -341,7 +341,7 @@
 }
 
 .range__label-text {
-  @apply text-sm text-aeblack-800 font-medium dark:text-whitely-100;
+  @apply text-sm text-aeblack-800-dark-whitely-100 font-medium;
 }
 
 /* ========================================
@@ -379,15 +379,15 @@
 /* Validation surface (Layer 1) — see validation-engine-addon.md §2.6 */
 
 :host(.is-invalid) .range__track {
-  @apply ring-2 ring-aered-600 dark:ring-aered-500;
+  @apply ring-2 ring-aered-600-dark-500;
 }
 
 .aegov-range__error {
-  @apply text-sm text-aered-600 mt-1.5 flex items-start gap-1.5 leading-snug dark:text-aered-400;
+  @apply text-sm text-aered-600-dark-400 mt-1.5 flex items-start gap-1.5 leading-snug;
 }
 
 .aegov-range__hint {
-  @apply text-sm text-aeblack-600 mt-1.5 leading-snug dark:text-aeblack-300;
+  @apply text-sm text-aeblack-600-dark-300 mt-1.5 leading-snug;
 }
 
 /* ============================================================

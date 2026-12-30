@@ -21,13 +21,8 @@
   @apply relative w-full bg-transparent leading-6
          motion-reduce:transition-none
          rounded-lg focus:outline-hidden cursor-pointer;
-  @apply placeholder:text-aeblack-500 bg-whitely-50
-         border-2
-         focus-visible:ring-2
-         focus-visible:ring-offset-1
-         focus-visible:ring-primary-support-500
-         dark:placeholder:text-aeblack-300 dark:bg-aeblack-800
-         dark:focus-visible:ring-primary-support-400;
+  @apply placeholder:text-aeblack-500-dark-300 bg-whitely-50-dark-aeblack-800 border-2 focus-visible:ring-2
+         focus-visible:ring-offset-1 focus-visible:ring-primary-support-500-dark-400;
   /* Custom arrow for native select */
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%234b4f58' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
@@ -43,30 +38,28 @@
   opacity: 0.4;
 }
 
-/* No OS-dark-mode (prefers-color-scheme) overrides here: the field and the
-   popup keep their light surface in both modes (the design system's dark
-   mode is the .dark class, which can't reach into this shadow root), so a
-   media-query colour change would put light text/arrows on a light surface. */
+/* No OS-dark-mode (prefers-color-scheme) overrides here: the design system's
+   dark mode is the .dark class, not the OS setting. The field and the popup
+   follow .dark through the light and dark colour pairs (text-x-dark-y, see
+   component-mode-pairs.css), so a media-query colour change could put light
+   text/arrows on a light surface. */
 
 /* Variant — idle border + value text per colour family (mirrors aegov-input pattern) */
-.aegov-select.select-variant-primary       { @apply border-primary-600 text-primary-900 dark:border-primary-400 dark:text-whitely-100; }
-.aegov-select.select-variant-secondary     { @apply border-secondary-600 text-secondary-900 dark:border-secondary-400 dark:text-whitely-100; }
-.aegov-select.select-variant-neutral-max   { @apply border-aeblack-800 text-aeblack-950 dark:border-aeblack-300 dark:text-whitely-100; }
-.aegov-select.select-variant-neutral-min   { @apply border-aeblack-400 text-aeblack-700 dark:border-aeblack-600 dark:text-aeblack-200; }
+.aegov-select.select-variant-primary       { @apply border-primary-600-dark-400 text-primary-900-dark-whitely-100; }
+.aegov-select.select-variant-secondary     { @apply border-secondary-600-dark-400 text-secondary-900-dark-whitely-100; }
+.aegov-select.select-variant-neutral-max   { @apply border-aeblack-800-dark-300 text-aeblack-950-dark-whitely-100; }
+.aegov-select.select-variant-neutral-min   { @apply border-aeblack-400-dark-600 text-aeblack-700-dark-200; }
 
 /* Focus ring — overrides variant idle border. Per-variant selector beats variant specificity. */
 .aegov-select.select-variant-primary:focus-visible {
-  @apply ring-1 ring-offset-2 ring-primary-support-500 border-2 border-primary-support-500
-         dark:ring-primary-support-400 dark:border-primary-support-400;
+  @apply ring-1 ring-offset-2 ring-primary-support-500-dark-400 border-2 border-primary-support-500-dark-400;
 }
 .aegov-select.select-variant-secondary:focus-visible {
-  @apply ring-1 ring-offset-2 ring-secondary-support-500 border-2 border-secondary-support-500
-         dark:ring-secondary-support-400 dark:border-secondary-support-400;
+  @apply ring-1 ring-offset-2 ring-secondary-support-500-dark-400 border-2 border-secondary-support-500-dark-400;
 }
 .aegov-select.select-variant-neutral-max:focus-visible,
 .aegov-select.select-variant-neutral-min:focus-visible {
-  @apply ring-1 ring-offset-2 ring-seablue-500 border-2 border-seablue-500
-         dark:ring-seablue-400 dark:border-seablue-400;
+  @apply ring-1 ring-offset-2 ring-seablue-500-dark-400 border-2 border-seablue-500-dark-400;
 }
 
 :host(:dir(rtl)) .aegov-select,
@@ -128,14 +121,14 @@ button.aegov-select {
 
 .select--placeholder .select__value {
   /* ≥4.5:1: aeblack-500 on white 5.5:1, aeblack-300 on aeblack-800 5.4:1 (DS-A11Y-input-04). */
-  @apply text-aeblack-500 dark:text-aeblack-300;
+  @apply text-aeblack-500-dark-300;
 }
 
 /* Open state — variant-aware border swap to support colour (mirrors focus). */
-.aegov-select.select-variant-primary.select--open       { @apply border-primary-support-500 dark:border-primary-support-400; }
-.aegov-select.select-variant-secondary.select--open     { @apply border-secondary-support-500 dark:border-secondary-support-400; }
+.aegov-select.select-variant-primary.select--open       { @apply border-primary-support-500-dark-400; }
+.aegov-select.select-variant-secondary.select--open     { @apply border-secondary-support-500-dark-400; }
 .aegov-select.select-variant-neutral-max.select--open,
-.aegov-select.select-variant-neutral-min.select--open   { @apply border-seablue-500 dark:border-seablue-400; }
+.aegov-select.select-variant-neutral-min.select--open   { @apply border-seablue-500-dark-400; }
 
 .select--disabled {
   opacity: 0.4;
@@ -154,13 +147,10 @@ button.aegov-select {
 .select__clear {
   /* A sibling of the combobox button (buttons can't be nested), placed over
      its inline-end edge just before the arrow. 24x24 meets WCAG 2.5.8. */
-  @apply absolute top-1/2 -translate-y-1/2 z-10
-         flex items-center justify-center w-6 h-6 rounded
-         text-aeblack-600 hover:text-primary-700 hover:bg-primary-50
-         cursor-pointer transition-colors duration-200
-         focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-600
-         dark:text-aeblack-300 dark:hover:text-primary-300 dark:hover:bg-primary-900/30
-         dark:focus-visible:outline-primary-300;
+  @apply absolute top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-6 h-6 rounded
+         text-aeblack-600-dark-300 hover:text-primary-700-dark-300 hover:bg-primary-50-dark-900-30 cursor-pointer
+         transition-colors duration-200 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1
+         focus-visible:outline-primary-600-dark-300;
   inset-inline-end: 2.5rem;
   /* No browser button chrome: this sits inside the field. */
   appearance: none;
@@ -177,8 +167,7 @@ button.aegov-select {
 }
 
 .select__arrow {
-  @apply flex items-center justify-center text-aeblack-600
-         transition-transform duration-200 dark:text-aeblack-300;
+  @apply flex items-center justify-center text-aeblack-600-dark-300 transition-transform duration-200;
 }
 
 .select__arrow--open {
@@ -194,10 +183,8 @@ button.aegov-select {
 }
 
 .select__listbox {
-  @apply absolute z-50 w-full bg-white rounded-lg
-         shadow-lg flex flex-col
-         inset-ring-1 inset-ring-aeblack-200
-         dark:bg-aeblack-900 dark:inset-ring-aeblack-700;
+  @apply absolute z-50 w-full bg-white-dark-aeblack-900 rounded-lg shadow-lg flex flex-col inset-ring-1
+         inset-ring-aeblack-200-dark-700;
   animation: selectSlideIn 150ms ease-out;
 }
 
@@ -222,7 +209,7 @@ button.aegov-select {
 
 /* Search input inside dropdown */
 .select__search {
-  @apply p-1 border-b border-aeblack-200 dark:border-aeblack-700;
+  @apply p-1 border-b border-aeblack-200-dark-700;
 }
 
 /* box-border: w-full on a content-box input added its padding on top and
@@ -232,19 +219,16 @@ button.aegov-select {
    support colour (seablue for neutrals), like the trigger's focus ring. */
 .select__search-input {
   font-family: inherit;
-  @apply box-border w-full border-0 bg-whitely-50
-         text-primary-900 placeholder:text-aeblack-600
-         focus:outline-hidden focus:ring-0 focus:inset-ring-2
-         focus:inset-ring-primary-support-500
-         dark:bg-aeblack-800 dark:text-whitely-100 dark:placeholder:text-aeblack-300
-         dark:focus:inset-ring-primary-support-400;
+  @apply box-border w-full border-0 bg-whitely-50-dark-aeblack-800 text-primary-900-dark-whitely-100
+         placeholder:text-aeblack-600-dark-300 focus:outline-hidden focus:ring-0 focus:inset-ring-2
+         focus:inset-ring-primary-support-500-dark-400;
 }
 :host(.select-variant-secondary) .select__search-input {
-  @apply focus:inset-ring-secondary-support-500 dark:focus:inset-ring-secondary-support-400;
+  @apply focus:inset-ring-secondary-support-500-dark-400;
 }
 :host(.select-variant-neutral-max) .select__search-input,
 :host(.select-variant-neutral-min) .select__search-input {
-  @apply focus:inset-ring-seablue-500 dark:focus:inset-ring-seablue-400;
+  @apply focus:inset-ring-seablue-500-dark-400;
 }
 
 .select__search-input--xs {
@@ -274,9 +258,8 @@ button.aegov-select {
 
 /* Individual option */
 .select__option {
-  @apply flex items-center gap-2 cursor-pointer
-         text-primary-900 transition-colors duration-100
-         select-none dark:text-whitely-100;
+  @apply flex items-center gap-2 cursor-pointer text-primary-900-dark-whitely-100 transition-colors duration-100
+         select-none;
 }
 
 .select__option--xs {
@@ -322,35 +305,44 @@ button.aegov-select {
    - keyboard     = the design system focus fill (*-support-400, *-support-950
                     text, neutral: seablue) + 2px ring — as on a focused
                     button; it outranks every other state (rule further down)
+
+   Dark mode: each colour below is a light and dark pair,
+   var(--aegov-<light>-dark-<dark>, <light colour>). The dark value comes from
+   global.css (see component-mode-pairs.css). On the dark panel (aeblack-900)
+   hover is aeblack-800, pressed aeblack-700, and the saved value is a dark
+   tint of the variant colour with light text.
    ============================================ */
 :host {
-  --select-opt-fg: var(--color-primary-900);
-  --select-opt-sel-bg: var(--color-primary-100);
-  --select-opt-sel-hover-bg: var(--color-primary-200);
-  --select-opt-sel-fg: var(--color-primary-800);
-  --select-opt-sel-icon: var(--color-primary-700);
+  --select-opt-fg: var(--aegov-primary-900-dark-whitely-100, var(--color-primary-900));
+  --select-opt-hover-bg: var(--aegov-aeblack-100-dark-800, var(--color-aeblack-100));
+  --select-opt-active-bg: var(--aegov-aeblack-200-dark-700, var(--color-aeblack-200));
+  --select-opt-sel-bg: var(--aegov-primary-100-dark-900-60, var(--color-primary-100));
+  --select-opt-sel-hover-bg: var(--aegov-primary-200-dark-900-70, var(--color-primary-200));
+  --select-opt-sel-fg: var(--aegov-primary-800-dark-100, var(--color-primary-800));
+  --select-opt-sel-icon: var(--aegov-primary-700-dark-300, var(--color-primary-700));
   --select-opt-focus-bg: var(--color-primary-support-400);
   --select-opt-focus-fg: var(--color-primary-support-950);
   --select-opt-ring: var(--color-primary-600);
 }
 :host(.select-variant-secondary) {
-  --select-opt-fg: var(--color-secondary-900);
-  --select-opt-sel-bg: var(--color-secondary-100);
-  --select-opt-sel-hover-bg: var(--color-secondary-200);
-  --select-opt-sel-fg: var(--color-secondary-800);
-  --select-opt-sel-icon: var(--color-secondary-700);
+  --select-opt-fg: var(--aegov-secondary-900-dark-whitely-100, var(--color-secondary-900));
+  --select-opt-sel-bg: var(--aegov-secondary-100-dark-900-60, var(--color-secondary-100));
+  --select-opt-sel-hover-bg: var(--aegov-secondary-200-dark-900-70, var(--color-secondary-200));
+  --select-opt-sel-fg: var(--aegov-secondary-800-dark-100, var(--color-secondary-800));
+  --select-opt-sel-icon: var(--aegov-secondary-700-dark-300, var(--color-secondary-700));
   --select-opt-focus-bg: var(--color-secondary-support-400);
   --select-opt-focus-fg: var(--color-secondary-support-950);
   --select-opt-ring: var(--color-secondary-600);
 }
 :host(.select-variant-neutral-max),
 :host(.select-variant-neutral-min) {
-  --select-opt-fg: var(--color-aeblack-900);
-  /* One step darker than the grey hover, so hover and saved stay distinct. */
-  --select-opt-sel-bg: var(--color-aeblack-200);
-  --select-opt-sel-hover-bg: var(--color-aeblack-300);
-  --select-opt-sel-fg: var(--color-aeblack-950);
-  --select-opt-sel-icon: var(--color-aeblack-800);
+  --select-opt-fg: var(--aegov-aeblack-900-dark-whitely-100, var(--color-aeblack-900));
+  /* One step darker than the grey hover, so hover and saved stay distinct
+     (dark mode: one step lighter). */
+  --select-opt-sel-bg: var(--aegov-aeblack-200-dark-700, var(--color-aeblack-200));
+  --select-opt-sel-hover-bg: var(--aegov-aeblack-300-dark-600, var(--color-aeblack-300));
+  --select-opt-sel-fg: var(--aegov-aeblack-950-dark-whitely-100, var(--color-aeblack-950));
+  --select-opt-sel-icon: var(--aegov-aeblack-800-dark-200, var(--color-aeblack-800));
   --select-opt-focus-bg: var(--color-seablue-400);
   --select-opt-focus-fg: var(--color-seablue-950);
   --select-opt-ring: var(--color-aeblack-800);
@@ -366,13 +358,13 @@ button.aegov-select {
 
 /* Hover: light grey in every variant */
 .select__option:hover:not(.select__option--disabled) {
-  background-color: var(--color-aeblack-100);
+  background-color: var(--select-opt-hover-bg);
   color: var(--select-opt-fg);
 }
 
 /* Pressed */
 .select__option:active:not(.select__option--disabled) {
-  background-color: var(--color-aeblack-200);
+  background-color: var(--select-opt-active-bg);
   color: var(--select-opt-fg);
 }
 
@@ -420,28 +412,28 @@ button.aegov-select {
    address it via descendant rules from the host trigger when in same tree.
    Selectors here match listbox rendered next to trigger inside the same host. */
 .aegov-select.select-variant-primary ~ .select__listbox .select__checkbox,
-.aegov-select.select-variant-primary .select__checkbox       { @apply border-primary-600 dark:border-primary-500; }
+.aegov-select.select-variant-primary .select__checkbox       { @apply border-primary-600-dark-500; }
 .aegov-select.select-variant-secondary ~ .select__listbox .select__checkbox,
-.aegov-select.select-variant-secondary .select__checkbox     { @apply border-secondary-600 dark:border-secondary-500; }
+.aegov-select.select-variant-secondary .select__checkbox     { @apply border-secondary-600-dark-500; }
 .aegov-select.select-variant-neutral-max ~ .select__listbox .select__checkbox,
-.aegov-select.select-variant-neutral-max .select__checkbox   { @apply border-aeblack-800 dark:border-aeblack-300; }
+.aegov-select.select-variant-neutral-max .select__checkbox   { @apply border-aeblack-800-dark-300; }
 .aegov-select.select-variant-neutral-min ~ .select__listbox .select__checkbox,
-.aegov-select.select-variant-neutral-min .select__checkbox   { @apply border-aeblack-800 dark:border-aeblack-500; }
+.aegov-select.select-variant-neutral-min .select__checkbox   { @apply border-aeblack-800-dark-500; }
 
 /* Use :host scoping for listbox styling per variant via host class */
-:host(.select-variant-primary) .select__option--selected .select__checkbox       { @apply bg-primary-600 border-primary-600 dark:bg-primary-500 dark:border-primary-500; }
-:host(.select-variant-secondary) .select__option--selected .select__checkbox     { @apply bg-secondary-600 border-secondary-600 dark:bg-secondary-500 dark:border-secondary-500; }
-:host(.select-variant-neutral-max) .select__option--selected .select__checkbox   { @apply bg-aeblack-800 border-aeblack-800 dark:bg-aeblack-300 dark:border-aeblack-300; }
-:host(.select-variant-neutral-min) .select__option--selected .select__checkbox   { @apply bg-aeblack-800 border-aeblack-800 dark:bg-aeblack-500 dark:border-aeblack-500; }
+:host(.select-variant-primary) .select__option--selected .select__checkbox       { @apply bg-primary-600-dark-500 border-primary-600-dark-500; }
+:host(.select-variant-secondary) .select__option--selected .select__checkbox     { @apply bg-secondary-600-dark-500 border-secondary-600-dark-500; }
+:host(.select-variant-neutral-max) .select__option--selected .select__checkbox   { @apply bg-aeblack-800-dark-300 border-aeblack-800-dark-300; }
+:host(.select-variant-neutral-min) .select__option--selected .select__checkbox   { @apply bg-aeblack-800-dark-500 border-aeblack-800-dark-500; }
 
 /* Default fallback */
 .select__option--selected .select__checkbox {
-  @apply bg-primary-600 border-primary-600 dark:bg-primary-500 dark:border-primary-500;
+  @apply bg-primary-600-dark-500 border-primary-600-dark-500;
 }
 
 /* Checkmark icon for single select */
 .select__check-icon {
-  @apply text-primary-600 flex-shrink-0 ms-auto dark:text-primary-300;
+  @apply text-primary-600-dark-300 flex-shrink-0 ms-auto;
 }
 
 
@@ -459,19 +451,19 @@ button.aegov-select {
    text at >= 4.5:1 on the white panel (5.5:1; aeblack-400 is only 3.71:1). */
 .select__group-label {
   @apply text-xs font-medium uppercase tracking-wider
-         text-aeblack-500 px-3 pt-3 pb-1 cursor-default select-none;
+         text-aeblack-500-dark-300 px-3 pt-3 pb-1 cursor-default select-none;
 }
 
 /* Separate groups with a hairline, so each group's options sit visibly
    under their own label. */
 .select__options > [role="group"] + [role="group"] {
-  @apply mt-1 border-t border-aeblack-100;
+  @apply mt-1 border-t border-aeblack-100-dark-700;
 }
 
 
 /* Empty state */
 .select__empty {
-  @apply text-sm text-aeblack-500 px-3 py-4 text-center dark:text-aeblack-400;
+  @apply text-sm text-aeblack-500-dark-400 px-3 py-4 text-center;
 }
 
 /* Validation surface (Layer 1) — see validation-engine-addon.md §2.6 */
@@ -479,21 +471,21 @@ button.aegov-select {
 /* Invalid idle — red border (mirrors aegov-input pattern). */
 :host(.is-invalid) .aegov-select,
 :host(.is-invalid) .select__trigger {
-  @apply border-aered-600 dark:border-aered-500;
+  @apply border-aered-600-dark-500;
 }
 
 /* Invalid + focus — red outline with offset (mirrors aegov-input). */
 :host(.is-invalid) .aegov-select:focus-visible,
 :host(.is-invalid) .select__trigger:focus-visible {
-  @apply ring-1 ring-offset-2 ring-aered-500 dark:ring-aered-400 border-2 border-aered-500 dark:border-aered-400;
+  @apply ring-1 ring-offset-2 ring-aered-500-dark-400 border-2 border-aered-500-dark-400;
 }
 
 .aegov-select__error {
-  @apply text-sm text-aered-600 mt-1.5 flex items-start gap-1.5 leading-snug dark:text-aered-400;
+  @apply text-sm text-aered-600-dark-400 mt-1.5 flex items-start gap-1.5 leading-snug;
 }
 
 .aegov-select__hint {
-  @apply text-sm text-aeblack-600 mt-1.5 leading-snug dark:text-aeblack-300;
+  @apply text-sm text-aeblack-600-dark-300 mt-1.5 leading-snug;
 }
 
 /* "No results" live region: read by screen readers, hidden visually (the

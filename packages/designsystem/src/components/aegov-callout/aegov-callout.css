@@ -290,9 +290,12 @@
 
   /* Dismiss button — pinned to logical top-inline-end */
   & .callout__dismiss {
-    @apply absolute top-3 w-auto h-auto border-0 p-1 bg-transparent cursor-pointer;
+    @apply absolute top-3 w-auto h-auto border-0 p-1 bg-transparent cursor-pointer rounded-md;
     inset-inline-end: 0.75rem;
     color: inherit;
+    /* Focus ring in the callout's text colour: that colour already meets
+       contrast on every variant and appearance, light and dark (WCAG 2.4.7, 1.4.11). */
+    @apply focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-current;
   }
 
   /* Narrow container (< ~28rem): stack content → right → actions in one column */

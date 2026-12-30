@@ -288,6 +288,12 @@ export const DATEPICKER_PORTAL_STYLES = `
   border-radius: 0.375rem;
 }
 
+/* Today, hovered: its primary-600 text was 3.9:1 on the primary-100 hover
+   fill. One shade darker while hovered, like the other variants do. */
+.datepicker__day--today:hover:not(.datepicker__day--selected):not(.datepicker__day--range-start):not(.datepicker__day--range-end):not(.datepicker__day--disabled) {
+  color: var(--color-primary-700);
+}
+
 .datepicker__day--selected,
 .datepicker__day--range-start,
 .datepicker__day--range-end {
@@ -710,7 +716,10 @@ export const DATEPICKER_PORTAL_STYLES = `
   color: var(--color-whitely-100);
 }
 
-.dark .datepicker__day:hover:not(.datepicker__day--disabled):not(.datepicker__day--outside) {
+/* Same :not() list as the light rule above. With a shorter list the light rule
+   was the more specific one and won in dark mode too: a hovered day got the
+   light primary-100 fill under its light text. */
+.dark .datepicker__day:hover:not(.datepicker__day--disabled):not(.datepicker__day--outside):not(.datepicker__day--selected):not(.datepicker__day--range-start):not(.datepicker__day--range-end) {
   background: var(--color-primary-900);
 }
 
@@ -723,17 +732,25 @@ export const DATEPICKER_PORTAL_STYLES = `
   box-shadow: inset 0 0 0 1px var(--color-primary-500);
 }
 
+/* Same fill as in light mode (600, hover 700), like the solid button:
+   primary-50 text on primary-500 was 3.39:1. */
+/* Keeps the dark colour of today while hovered (the light hover rule above
+   is more specific than the dark today rule). */
+.dark .datepicker__day--today:hover:not(.datepicker__day--selected):not(.datepicker__day--range-start):not(.datepicker__day--range-end):not(.datepicker__day--disabled) {
+  color: var(--color-primary-300);
+}
+
 .dark .datepicker__day--selected,
 .dark .datepicker__day--range-start,
 .dark .datepicker__day--range-end {
-  background: var(--color-primary-500);
+  background: var(--color-primary-600);
   color: var(--color-primary-50);
 }
 
 .dark .datepicker__day--selected:hover,
 .dark .datepicker__day--range-start:hover,
 .dark .datepicker__day--range-end:hover {
-  background: var(--color-primary-500);
+  background: var(--color-primary-700);
 }
 
 .dark .datepicker__day--in-range:not(.datepicker__day--range-start):not(.datepicker__day--range-end) {
@@ -760,12 +777,19 @@ export const DATEPICKER_PORTAL_STYLES = `
   background: var(--color-aered-900);
 }
 
-.dark .datepicker__day--disabled,
-.dark .datepicker__day--outside {
+.dark .datepicker__day--disabled {
   color: var(--color-aeblack-500);
 }
 
-.dark .datepicker__day--outside:hover {
+/* Days of the previous and next month can be picked, so their text needs
+   4.5:1. aeblack-500 was 3.1:1 on the dark panel. Same :not() list as the
+   light rule, so this one wins in dark mode. */
+.dark .datepicker__day--outside:not(.datepicker__day--selected):not(.datepicker__day--range-start):not(.datepicker__day--range-end):not(.datepicker__day--in-range) {
+  color: var(--color-aeblack-300);
+}
+
+/* Same :not() list as the light rule, for the same reason as the day hover above. */
+.dark .datepicker__day--outside:hover:not(.datepicker__day--selected):not(.datepicker__day--range-start):not(.datepicker__day--range-end) {
   background: var(--color-aeblack-800);
 }
 
@@ -815,7 +839,7 @@ export const DATEPICKER_PORTAL_STYLES = `
 .dark .aegov-datepicker.datepicker-variant-secondary .datepicker__day--selected:hover,
 .dark .aegov-datepicker.datepicker-variant-secondary .datepicker__day--range-start:hover,
 .dark .aegov-datepicker.datepicker-variant-secondary .datepicker__day--range-end:hover {
-  background: var(--color-secondary-500);
+  background: var(--color-secondary-600);
   color: var(--color-secondary-50);
 }
 .dark .aegov-datepicker.datepicker-variant-secondary .datepicker__day--today:not(.datepicker__day--selected):not(.datepicker__day--range-start):not(.datepicker__day--range-end) {

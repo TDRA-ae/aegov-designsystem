@@ -1,4 +1,5 @@
 import { newE2EPage } from '@stencil/core/testing';
+import { themeColours } from '../../utils/e2e-theme';
 
 describe('aegov-breadcrumbs e2e', () => {
   it('makes the list a flex container (regression test for issue #17 — CSS selector targeted nav.aegov-breadcrumb, singular, but the rendered class is plural)', async () => {
@@ -53,6 +54,35 @@ describe('aegov-breadcrumbs e2e', () => {
     const sep = await page.find('aegov-breadcrumbs span.breadcrumb__separator');
     expect(sep).not.toBeNull();
     expect(sep.textContent).toBe('/');
+  });
+
+  it('uses aeblack-300 for the separator in light mode and aeblack-400 in dark mode', async () => {
+    for (const separator of ['slash', 'chevron']) {
+      const page = await newE2EPage();
+      await page.setContent(`
+        <aegov-breadcrumbs separator="${separator}">
+          <aegov-breadcrumbs-item href="/">Home</aegov-breadcrumbs-item>
+          <aegov-breadcrumbs-item>Last</aegov-breadcrumbs-item>
+        </aegov-breadcrumbs>
+      `);
+      await page.addStyleTag({ content: themeColours() });
+      await page.waitForChanges();
+      const read = () => page.evaluate(() => {
+        const probe = (colour: string) => { const p = document.createElement('div'); p.style.color = colour; document.body.appendChild(p); const c = getComputedStyle(p).color; p.remove(); return c; };
+        return {
+          separator: getComputedStyle(document.querySelector('.breadcrumb__separator')).color,
+          aeblack300: probe('var(--color-aeblack-300)'),
+          aeblack400: probe('var(--color-aeblack-400)'),
+        };
+      });
+      const light = await read();
+      expect(light.separator).toBe(light.aeblack300);
+      await page.evaluate(() => document.documentElement.classList.add('dark'));
+      await page.waitForChanges();
+      const dark = await read();
+      // aeblack-500 measured 3.1:1 on the dark page surface; aeblack-400 reaches 4.5:1.
+      expect(dark.separator).toBe(dark.aeblack400);
+    }
   });
 
   it('renders chevron separator when separator="chevron"', async () => {

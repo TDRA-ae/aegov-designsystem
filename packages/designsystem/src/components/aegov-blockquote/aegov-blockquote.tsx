@@ -84,9 +84,10 @@ export class AegovBlockquote {
             classes.push(
                 'blockquote--colored',
                 'border-s-[10px]',
-                'bg-primary-50',
+                // x-dark-y: one colour for light mode and one for dark mode, see component-mode-pairs.css
+                'bg-primary-50-dark-900-40',
                 'border-primary-400',
-                'text-primary-700',
+                'text-primary-700-dark-300',
                 'py-4',
                 'px-6'
             );
@@ -96,7 +97,7 @@ export class AegovBlockquote {
                 'ps-12',
                 'md:ps-14',
                 'pe-6',
-                'text-aeblack-800'
+                'text-aeblack-800-dark-whitely-100'
             );
         }
 
@@ -116,11 +117,11 @@ export class AegovBlockquote {
         ];
         if (this.appearance === 'colored' || this.appearance === 'coloured') {
             classes.push(
-                'text-primary-950'
+                'text-primary-950-dark-100'
             );
         } else {
             classes.push(
-                'text-aeblack-600'
+                'text-aeblack-600-dark-300'
             );
         }
         return classes.join(' ');

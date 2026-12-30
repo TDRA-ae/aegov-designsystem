@@ -1,4 +1,5 @@
 import { newE2EPage } from '@stencil/core/testing';
+import { themeColours } from '../../utils/e2e-theme';
 
 const MARKUP = `
   <aegov-header entity-name="Ministry of Test" entity-domain="https://test.gov.ae" logo-label="Home">
@@ -487,6 +488,45 @@ describe('aegov-header e2e', () => {
     // Translucent, so content scrolling behind stays faintly visible. Chrome
     // reports the color-mix() result in oklab, e.g. "oklab(1 0 0 / 0.7)".
     expect(stuck.background).toMatch(/\/\s*0?\.\d+\s*\)/);
+  });
+
+  it('paints the pinned bar with the dark page surface in dark mode, and lets --aegov-header-stuck-bg win', async () => {
+    const page = await newE2EPage();
+    await page.setViewport({ width: 1280, height: 800 });
+    await page.setContent(STICKY_PAGE());
+    await page.addStyleTag({ content: themeColours() });
+    await page.waitForChanges();
+    await page.evaluate(() => window.scrollTo(0, 1000));
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    await page.waitForChanges();
+
+    const compute = (colour: string) => page.evaluate((c: string) => {
+      const probe = document.createElement('div');
+      probe.style.backgroundColor = c;
+      document.body.appendChild(probe);
+      const out = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return out;
+    }, colour);
+
+    // Light mode keeps translucent white.
+    const light = await stickyState(page);
+    expect(light.hostClass).toContain('header--stuck');
+    expect(light.background).toBe(await compute('color-mix(in oklab, var(--color-whitely-50) 70%, transparent)'));
+
+    // .dark on an ancestor: aeblack-900 at the same 70% strength.
+    await page.evaluate(() => document.documentElement.classList.add('dark'));
+    await page.waitForChanges();
+    const dark = await stickyState(page);
+    expect(dark.background).toBe(await compute('color-mix(in oklab, var(--color-aeblack-900) 70%, transparent)'));
+
+    // The public hook still wins, in both modes.
+    await page.addStyleTag({ content: 'aegov-header { --aegov-header-stuck-bg: rgb(1, 2, 3); }' });
+    await page.waitForChanges();
+    expect((await stickyState(page)).background).toBe('rgb(1, 2, 3)');
+    await page.evaluate(() => document.documentElement.classList.remove('dark'));
+    await page.waitForChanges();
+    expect((await stickyState(page)).background).toBe('rgb(1, 2, 3)');
   });
 
   it('emits aegovHeaderStuck and aegovHeaderUnstuck across a scroll round trip', async () => {

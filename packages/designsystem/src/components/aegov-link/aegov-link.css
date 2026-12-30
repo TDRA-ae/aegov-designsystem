@@ -40,8 +40,10 @@
    and `hover:text-primary-500`/`dark:hover:text-primary-300` were added so
    the component states its own intended hover colour instead of
    accidentally cancelling the global one via cascade-layer order. */
+/* Hover is primary-700: primary-500 was 3.48:1 on white. The inner class is
+   still named hover:text-primary-500; it is only the hook for this rule. */
 a.text-primary-600.dark\:hover\:text-primary-300 {
-  @apply hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300;
+  @apply hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300;
 }
 
 /* Suppress the global <a> hover underline when the link is rendered as a

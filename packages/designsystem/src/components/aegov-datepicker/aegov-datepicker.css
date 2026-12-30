@@ -27,36 +27,32 @@
 
 /* ── Input Wrapper ──────────────────────────────────── */
 .datepicker__input-wrapper {
-  @apply relative flex items-center gap-0 w-full bg-whitely-50
-         rounded-lg transition-all duration-200 ease-in-out
-         border-2 dark:bg-aeblack-800;
+  @apply relative flex items-center gap-0 w-full bg-whitely-50-dark-aeblack-800 rounded-lg transition-all duration-200
+         ease-in-out border-2;
 }
 
 /* Variant — idle border + value text per colour family (mirrors aegov-input pattern) */
-:host(.datepicker-variant-primary) .datepicker__input-wrapper       { @apply border-primary-600 dark:border-primary-400; }
-:host(.datepicker-variant-primary) .datepicker__input               { @apply text-primary-900 dark:text-whitely-100; }
-:host(.datepicker-variant-secondary) .datepicker__input-wrapper     { @apply border-secondary-600 dark:border-secondary-400; }
-:host(.datepicker-variant-secondary) .datepicker__input             { @apply text-secondary-900 dark:text-whitely-100; }
-:host(.datepicker-variant-neutral-max) .datepicker__input-wrapper   { @apply border-aeblack-800 dark:border-aeblack-300; }
-:host(.datepicker-variant-neutral-max) .datepicker__input           { @apply text-aeblack-950 dark:text-whitely-100; }
-:host(.datepicker-variant-neutral-min) .datepicker__input-wrapper   { @apply border-aeblack-400 dark:border-aeblack-600; }
-:host(.datepicker-variant-neutral-min) .datepicker__input           { @apply text-aeblack-700 dark:text-aeblack-200; }
+:host(.datepicker-variant-primary) .datepicker__input-wrapper       { @apply border-primary-600-dark-400; }
+:host(.datepicker-variant-primary) .datepicker__input               { @apply text-primary-900-dark-whitely-100; }
+:host(.datepicker-variant-secondary) .datepicker__input-wrapper     { @apply border-secondary-600-dark-400; }
+:host(.datepicker-variant-secondary) .datepicker__input             { @apply text-secondary-900-dark-whitely-100; }
+:host(.datepicker-variant-neutral-max) .datepicker__input-wrapper   { @apply border-aeblack-800-dark-300; }
+:host(.datepicker-variant-neutral-max) .datepicker__input           { @apply text-aeblack-950-dark-whitely-100; }
+:host(.datepicker-variant-neutral-min) .datepicker__input-wrapper   { @apply border-aeblack-400-dark-600; }
+:host(.datepicker-variant-neutral-min) .datepicker__input           { @apply text-aeblack-700-dark-200; }
 
 /* Focus ring — keyboard focus on the input (:focus-visible, like aegov-input;
    :focus also lit it on every mouse click). Mirrors aegov-input focus look
    (ring + offset + border swap to support colour). */
 :host(.datepicker-variant-primary) .datepicker__input-wrapper:has(.datepicker__input:focus-visible) {
-  @apply ring-1 ring-offset-2 ring-primary-support-500 border-2 border-primary-support-500
-         dark:ring-primary-support-400 dark:border-primary-support-400;
+  @apply ring-1 ring-offset-2 ring-primary-support-500-dark-400 border-2 border-primary-support-500-dark-400;
 }
 :host(.datepicker-variant-secondary) .datepicker__input-wrapper:has(.datepicker__input:focus-visible) {
-  @apply ring-1 ring-offset-2 ring-secondary-support-500 border-2 border-secondary-support-500
-         dark:ring-secondary-support-400 dark:border-secondary-support-400;
+  @apply ring-1 ring-offset-2 ring-secondary-support-500-dark-400 border-2 border-secondary-support-500-dark-400;
 }
 :host(.datepicker-variant-neutral-max) .datepicker__input-wrapper:has(.datepicker__input:focus-visible),
 :host(.datepicker-variant-neutral-min) .datepicker__input-wrapper:has(.datepicker__input:focus-visible) {
-  @apply ring-1 ring-offset-2 ring-seablue-500 border-2 border-seablue-500
-         dark:ring-seablue-400 dark:border-seablue-400;
+  @apply ring-1 ring-offset-2 ring-seablue-500-dark-400 border-2 border-seablue-500-dark-400;
 }
 
 .datepicker__input-wrapper--range {
@@ -76,8 +72,8 @@
 /* ── Input ──────────────────────────────────────────── */
 .datepicker__input {
   font-family: inherit;
-  @apply flex-1 min-w-0 border-0 bg-transparent outline-hidden leading-6
-         placeholder:text-aeblack-500 focus:ring-0 dark:placeholder:text-aeblack-300;
+  @apply flex-1 min-w-0 border-0 bg-transparent outline-hidden leading-6 placeholder:text-aeblack-500-dark-300
+         focus:ring-0;
 }
 
 .datepicker__input:disabled {
@@ -206,7 +202,7 @@
 
 /* ── Range Separator ────────────────────────────────── */
 .datepicker__range-separator {
-  @apply flex shrink-0 items-center text-aeblack-500 dark:text-aeblack-400;
+  @apply flex shrink-0 items-center text-aeblack-500-dark-400;
 }
 
 :host-context([dir="rtl"]) .datepicker__range-separator,
@@ -216,19 +212,16 @@
 
 /* ── Calendar Icon ──────────────────────────────────── */
 .datepicker__icon {
-  @apply flex shrink-0 items-center justify-center text-aeblack-500 dark:text-aeblack-400;
+  @apply flex shrink-0 items-center justify-center text-aeblack-500-dark-400;
 }
 
 /* ── Clear Button ───────────────────────────────────── */
 /* p-0: the UA's 1px 6px button padding squashed the 16px icon inside the
    16–28px button. */
 .datepicker__clear-btn {
-  @apply flex shrink-0 items-center justify-center rounded p-0
-         text-aeblack-500 hover:text-primary-700 hover:bg-primary-50
-         cursor-pointer transition-colors duration-200
-         focus-visible:outline-2 focus-visible:outline-primary-support-500 border-0 bg-transparent
-         dark:text-aeblack-400 dark:hover:text-primary-300 dark:hover:bg-primary-900/30
-         dark:focus-visible:outline-primary-support-400;
+  @apply flex shrink-0 items-center justify-center rounded p-0 text-aeblack-500-dark-400
+         hover:text-primary-700-dark-300 hover:bg-primary-50-dark-900-30 cursor-pointer transition-colors duration-200
+         focus-visible:outline-2 focus-visible:outline-primary-support-500-dark-400 border-0 bg-transparent;
 }
 .datepicker__clear-btn > svg {
   @apply w-4 h-4 shrink-0;
@@ -238,18 +231,18 @@
 
 /* Invalid idle — red border on input wrapper (mirrors aegov-input). */
 :host(.is-invalid) .datepicker__input-wrapper {
-  @apply border-aered-600 dark:border-aered-500;
+  @apply border-aered-600-dark-500;
 }
 
 /* Invalid + focus — red ring with offset (mirrors aegov-input). */
 :host(.is-invalid) .datepicker__input-wrapper:has(.datepicker__input:focus-visible) {
-  @apply ring-1 ring-offset-2 ring-aered-500 dark:ring-aered-400 border-2 border-aered-500 dark:border-aered-400;
+  @apply ring-1 ring-offset-2 ring-aered-500-dark-400 border-2 border-aered-500-dark-400;
 }
 
 .aegov-datepicker__error {
-  @apply text-sm text-aered-600 mt-1.5 flex items-start gap-1.5 leading-snug dark:text-aered-400;
+  @apply text-sm text-aered-600-dark-400 mt-1.5 flex items-start gap-1.5 leading-snug;
 }
 
 .aegov-datepicker__hint {
-  @apply text-sm text-aeblack-600 mt-1.5 leading-snug dark:text-aeblack-300;
+  @apply text-sm text-aeblack-600-dark-300 mt-1.5 leading-snug;
 }

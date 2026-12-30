@@ -43,6 +43,29 @@ describe('aegov-callout (e2e)', () => {
     expect(spy).toHaveReceivedEventTimes(1);
   });
 
+  // The dismiss button had no focus style, only the browser default ring.
+  // Its ring uses the callout's text colour, which meets contrast on every
+  // variant and appearance (WCAG 2.4.7, 1.4.11).
+  it('dismiss button shows a 2px ring in the callout text colour on keyboard focus, light and dark', async () => {
+    const page = await newE2EPage();
+    await page.setContent('<aegov-callout variant="error" is-dismissible="true">Hi</aegov-callout><aegov-callout variant="info" appearance="solid" is-dismissible="true">Hi</aegov-callout>');
+    for (const dark of [false, true]) {
+      await page.evaluate((d: boolean) => document.documentElement.classList.toggle('dark', d), dark);
+      for (const index of [0, 1]) {
+        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+        await page.$eval('body', (b: HTMLElement) => { b.tabIndex = -1; b.focus(); });
+        for (let i = 0; i <= index; i++) await page.keyboard.press('Tab');
+        const ring = await page.evaluate((i: number) => {
+          const btn = document.querySelectorAll('aegov-callout')[i].querySelector('.callout__dismiss') as HTMLElement;
+          btn.getAnimations().forEach(a => a.finish());
+          const s = getComputedStyle(btn);
+          return { focused: btn.matches(':focus-visible'), ring: `${s.outlineStyle} ${s.outlineWidth} ${s.outlineOffset}`, same: s.outlineColor === s.color };
+        }, index);
+        expect(ring).toEqual({ focused: true, ring: 'solid 2px 1px', same: true });
+      }
+    }
+  });
+
   it('hides callout body after dismiss', async () => {
     const page = await newE2EPage();
     await page.setContent('<aegov-callout is-dismissible="true"></aegov-callout>');

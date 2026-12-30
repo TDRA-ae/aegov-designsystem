@@ -164,4 +164,26 @@ describe('aegov-toast (e2e)', () => {
     expect(live.getAttribute('aria-live')).toBe('polite');
     expect(live.getAttribute('role')).toBe('status');
   });
+
+  // Screen readers only announce changes to live regions that were already in
+  // the page, so both regions must exist before the first toast shows.
+  it('both live regions are in the page at load, before any toast shows', async () => {
+    const page = await newE2EPage();
+    await page.setContent('<p>No toast yet</p>');
+    const regions = await page.evaluate(() => ['aegov-toast-live-region', 'aegov-toast-live-region-assertive'].map(id => {
+      const el = document.getElementById(id);
+      return el && [el.getAttribute('role'), el.getAttribute('aria-live'), el.getAttribute('aria-atomic')].join(' ');
+    }));
+    expect(regions).toEqual(['status polite true', 'alert assertive true']);
+  });
+
+  it('the first toast is announced in the polite region, an error toast in the assertive one', async () => {
+    const page = await newE2EPage();
+    await page.setContent('<aegov-toast id="a" duration="0">Changes saved</aegov-toast><aegov-toast id="b" variant="error" duration="0">Upload failed</aegov-toast>');
+    await page.$eval('#a', (el: any) => el.show());
+    await page.$eval('#b', (el: any) => el.show());
+    await new Promise(resolve => setTimeout(resolve, 100));
+    const text = await page.evaluate(() => ['aegov-toast-live-region', 'aegov-toast-live-region-assertive'].map(id => document.querySelectorAll('#' + id).length + ':' + document.getElementById(id).textContent));
+    expect(text).toEqual(['1:Changes saved', '1:Upload failed']);
+  });
 });

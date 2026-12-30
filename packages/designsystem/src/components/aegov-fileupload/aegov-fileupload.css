@@ -19,19 +19,19 @@
    ============================================ */
 
 .fileupload__label {
-  @apply block text-aeblack-800 font-medium mb-1.5 dark:text-whitely-100;
+  @apply block text-aeblack-800-dark-whitely-100 font-medium mb-1.5;
 }
 
 .fileupload__required {
-  @apply text-aered-600 dark:text-aered-400;
+  @apply text-aered-600-dark-400;
 }
 
 .fileupload__hint {
-  @apply text-sm text-aeblack-600 mt-1.5 mb-2 dark:text-aeblack-300 leading-snug;
+  @apply text-sm text-aeblack-600-dark-300 mt-1.5 mb-2 leading-snug;
 }
 
 .fileupload__helper {
-  @apply text-aeblack-600 mt-1.5 dark:text-aeblack-300 leading-snug;
+  @apply text-aeblack-600-dark-300 mt-1.5 leading-snug;
 }
 
 /* Size-specific label & helper text */
@@ -117,76 +117,68 @@
 
 .fileupload__input-wrapper {
   font-family: inherit;
-  @apply relative flex items-center w-full cursor-pointer
-         rounded-lg overflow-hidden
-         bg-whitely-50
-         border-2
-         transition-all duration-200 dark:bg-aeblack-800;
+  @apply relative flex items-center w-full cursor-pointer rounded-lg overflow-hidden bg-whitely-50-dark-aeblack-800
+         border-2 transition-all duration-200;
 }
 
 /* Variant — wrapper border, filename text, browse button per colour family.
    The dashed drop-zone border uses the same shades as the default wrapper
    border (>= 3:1 against the page, WCAG 1.4.11, DS-A11Y-fileupload-07); it
    was the 300/200 shade (1.9-2.6:1). Drag-over goes one step darker. */
-.aegov-fileupload.fileupload-variant-primary .fileupload__input-wrapper       { @apply border-primary-600 dark:border-primary-400; }
-.aegov-fileupload.fileupload-variant-primary .fileupload__filename            { @apply text-primary-900 dark:text-whitely-100; }
-.aegov-fileupload.fileupload-variant-primary .fileupload__browse-btn          { @apply text-primary-50 bg-primary-600 border-s-primary-600 hover:border-s-primary-700 hover:bg-primary-700 hover:text-primary-50 dark:text-primary-50 dark:bg-primary-600 dark:border-s-primary-400 dark:hover:bg-primary-700 dark:hover:border-s-primary-400 dark:hover:text-primary-50; }
-.aegov-fileupload.fileupload-variant-primary .fileupload__dropzone            { @apply border-primary-600 dark:border-primary-700; }
-.aegov-fileupload.fileupload-variant-primary .fileupload__dropzone--dragover  { @apply border-primary-700 bg-primary-50 dark:border-primary-400 dark:bg-primary-900/30; }
-.aegov-fileupload.fileupload-variant-primary .fileupload__drop-icon           { @apply text-primary-600 dark:text-primary-400; }
+.aegov-fileupload.fileupload-variant-primary .fileupload__input-wrapper       { @apply border-primary-600-dark-400; }
+.aegov-fileupload.fileupload-variant-primary .fileupload__filename            { @apply text-primary-900-dark-whitely-100; }
+.aegov-fileupload.fileupload-variant-primary .fileupload__browse-btn          { @apply text-primary-50 bg-primary-600 border-s-primary-600-dark-400 hover:border-s-primary-700-dark-400 hover:bg-primary-700 hover:text-primary-50; }
+.aegov-fileupload.fileupload-variant-primary .fileupload__dropzone            { @apply border-primary-600-dark-700; }
+.aegov-fileupload.fileupload-variant-primary .fileupload__dropzone--dragover  { @apply border-primary-700-dark-400 bg-primary-50-dark-900-30; }
+.aegov-fileupload.fileupload-variant-primary .fileupload__drop-icon           { @apply text-primary-600-dark-400; }
 
-.aegov-fileupload.fileupload-variant-secondary .fileupload__input-wrapper       { @apply border-secondary-600 dark:border-secondary-400; }
-.aegov-fileupload.fileupload-variant-secondary .fileupload__filename            { @apply text-secondary-900 dark:text-whitely-100; }
-.aegov-fileupload.fileupload-variant-secondary .fileupload__browse-btn          { @apply text-secondary-50 bg-secondary-600 border-s-secondary-600 hover:border-s-secondary-700 hover:bg-secondary-700 hover:text-secondary-50 dark:text-secondary-50 dark:bg-secondary-600 dark:border-s-secondary-400 dark:hover:bg-secondary-700 dark:hover:border-s-secondary-400 dark:hover:text-secondary-50; }
+.aegov-fileupload.fileupload-variant-secondary .fileupload__input-wrapper       { @apply border-secondary-600-dark-400; }
+.aegov-fileupload.fileupload-variant-secondary .fileupload__filename            { @apply text-secondary-900-dark-whitely-100; }
+.aegov-fileupload.fileupload-variant-secondary .fileupload__browse-btn          { @apply text-secondary-50 bg-secondary-600 border-s-secondary-600-dark-400 hover:border-s-secondary-700-dark-400 hover:bg-secondary-700 hover:text-secondary-50; }
 
-.aegov-fileupload.fileupload-variant-secondary .fileupload__dropzone            { @apply border-secondary-600 dark:border-secondary-700; }
-.aegov-fileupload.fileupload-variant-secondary .fileupload__dropzone--dragover  { @apply border-secondary-700 bg-secondary-50 dark:border-secondary-400 dark:bg-secondary-900/30; }
-.aegov-fileupload.fileupload-variant-secondary .fileupload__drop-icon           { @apply text-secondary-600 dark:text-secondary-400; }
+.aegov-fileupload.fileupload-variant-secondary .fileupload__dropzone            { @apply border-secondary-600-dark-700; }
+.aegov-fileupload.fileupload-variant-secondary .fileupload__dropzone--dragover  { @apply border-secondary-700-dark-400 bg-secondary-50-dark-900-30; }
+.aegov-fileupload.fileupload-variant-secondary .fileupload__drop-icon           { @apply text-secondary-600-dark-400; }
 
-.aegov-fileupload.fileupload-variant-neutral-max .fileupload__input-wrapper       { @apply border-aeblack-800 dark:border-aeblack-300; }
-.aegov-fileupload.fileupload-variant-neutral-max .fileupload__filename            { @apply text-aeblack-950 dark:text-whitely-100; }
-.aegov-fileupload.fileupload-variant-neutral-max .fileupload__browse-btn          { @apply text-aeblack-50 bg-aeblack-800 border-s-aeblack-800 hover:border-s-aeblack-900 hover:bg-aeblack-900 hover:text-aeblack-50 dark:text-aeblack-900 dark:bg-aeblack-300 dark:border-s-aeblack-300 dark:hover:bg-aeblack-200 dark:hover:border-s-aeblack-200 dark:hover:text-aeblack-900; }
+.aegov-fileupload.fileupload-variant-neutral-max .fileupload__input-wrapper       { @apply border-aeblack-800-dark-300; }
+.aegov-fileupload.fileupload-variant-neutral-max .fileupload__filename            { @apply text-aeblack-950-dark-whitely-100; }
+.aegov-fileupload.fileupload-variant-neutral-max .fileupload__browse-btn          { @apply text-aeblack-50-dark-900 bg-aeblack-800-dark-300 border-s-aeblack-800-dark-300 hover:border-s-aeblack-900-dark-200 hover:bg-aeblack-900-dark-200 hover:text-aeblack-50-dark-900; }
 
-.aegov-fileupload.fileupload-variant-neutral-max .fileupload__dropzone            { @apply border-aeblack-800 dark:border-aeblack-600; }
-.aegov-fileupload.fileupload-variant-neutral-max .fileupload__dropzone--dragover  { @apply border-aeblack-950 bg-aeblack-50 dark:border-aeblack-300 dark:bg-aeblack-700; }
-.aegov-fileupload.fileupload-variant-neutral-max .fileupload__drop-icon           { @apply text-aeblack-800 dark:text-whitely-100; }
+.aegov-fileupload.fileupload-variant-neutral-max .fileupload__dropzone            { @apply border-aeblack-800-dark-600; }
+.aegov-fileupload.fileupload-variant-neutral-max .fileupload__dropzone--dragover  { @apply border-aeblack-950-dark-300 bg-aeblack-50-dark-700; }
+.aegov-fileupload.fileupload-variant-neutral-max .fileupload__drop-icon           { @apply text-aeblack-800-dark-whitely-100; }
 
-.aegov-fileupload.fileupload-variant-neutral-min .fileupload__input-wrapper       { @apply border-aeblack-400 dark:border-aeblack-600; }
-.aegov-fileupload.fileupload-variant-neutral-min .fileupload__filename            { @apply text-aeblack-700 dark:text-aeblack-200; }
-.aegov-fileupload.fileupload-variant-neutral-min .fileupload__browse-btn          { @apply text-aeblack-950 bg-aeblack-200 border-s-aeblack-300 hover:border-s-aeblack-400 hover:bg-aeblack-300 hover:text-aeblack-900 dark:text-whitely-100 dark:bg-aeblack-700 dark:border-s-aeblack-600 dark:hover:bg-aeblack-600 dark:hover:border-s-aeblack-600 dark:hover:text-whitely-100; }
+.aegov-fileupload.fileupload-variant-neutral-min .fileupload__input-wrapper       { @apply border-aeblack-400-dark-600; }
+.aegov-fileupload.fileupload-variant-neutral-min .fileupload__filename            { @apply text-aeblack-700-dark-200; }
+.aegov-fileupload.fileupload-variant-neutral-min .fileupload__browse-btn          { @apply text-aeblack-950-dark-whitely-100 bg-aeblack-200-dark-700 border-s-aeblack-300-dark-600 hover:border-s-aeblack-400-dark-600 hover:bg-aeblack-300-dark-600 hover:text-aeblack-900-dark-whitely-100; }
 
-.aegov-fileupload.fileupload-variant-neutral-min .fileupload__dropzone            { @apply border-aeblack-400 dark:border-aeblack-700; }
-.aegov-fileupload.fileupload-variant-neutral-min .fileupload__dropzone--dragover  { @apply border-aeblack-600 bg-aeblack-50 dark:border-aeblack-500 dark:bg-aeblack-700; }
-.aegov-fileupload.fileupload-variant-neutral-min .fileupload__drop-icon           { @apply text-aeblack-400 dark:text-aeblack-500; }
+.aegov-fileupload.fileupload-variant-neutral-min .fileupload__dropzone            { @apply border-aeblack-400-dark-700; }
+.aegov-fileupload.fileupload-variant-neutral-min .fileupload__dropzone--dragover  { @apply border-aeblack-600-dark-500 bg-aeblack-50-dark-700; }
+.aegov-fileupload.fileupload-variant-neutral-min .fileupload__drop-icon           { @apply text-aeblack-400-dark-500; }
 
 /* Focus-within when native input has focus — mirrors aegov-input focus look (ring + offset + border swap). */
 .aegov-fileupload.fileupload-variant-primary .fileupload__input-wrapper:has(:focus-visible) {
-  @apply ring-1 ring-offset-2 ring-primary-support-500 border-2 border-primary-support-500
-         dark:ring-primary-support-400 dark:border-primary-support-400;
+  @apply ring-1 ring-offset-2 ring-primary-support-500-dark-400 border-2 border-primary-support-500-dark-400;
 }
 .aegov-fileupload.fileupload-variant-secondary .fileupload__input-wrapper:has(:focus-visible) {
-  @apply ring-1 ring-offset-2 ring-secondary-support-500 border-2 border-secondary-support-500
-         dark:ring-secondary-support-400 dark:border-secondary-support-400;
+  @apply ring-1 ring-offset-2 ring-secondary-support-500-dark-400 border-2 border-secondary-support-500-dark-400;
 }
 .aegov-fileupload.fileupload-variant-neutral-max .fileupload__input-wrapper:has(:focus-visible),
 .aegov-fileupload.fileupload-variant-neutral-min .fileupload__input-wrapper:has(:focus-visible) {
-  @apply ring-1 ring-offset-2 ring-seablue-500 border-2 border-seablue-500
-         dark:ring-seablue-400 dark:border-seablue-400;
+  @apply ring-1 ring-offset-2 ring-seablue-500-dark-400 border-2 border-seablue-500-dark-400;
 }
 
 /* Browse button — bg + text shift when input element receives focus-visible.
    Placed after hover rule so source order wins the (0,4) tie when both hover + focus active. */
 .aegov-fileupload.fileupload-variant-primary .fileupload__input-wrapper:has(:focus-visible) .fileupload__browse-btn {
-  @apply bg-primary-support-400 text-primary-support-950 border-s-primary-support-400
-         dark:bg-primary-support-400 dark:text-primary-support-950 dark:border-s-primary-support-400;
+  @apply bg-primary-support-400 text-primary-support-950 border-s-primary-support-400;
 }
 .aegov-fileupload.fileupload-variant-secondary .fileupload__input-wrapper:has(:focus-visible) .fileupload__browse-btn {
-  @apply bg-secondary-support-400 text-secondary-support-950 border-s-secondary-support-400
-         dark:bg-secondary-support-400 dark:text-secondary-support-950 dark:border-s-secondary-support-400;
+  @apply bg-secondary-support-400 text-secondary-support-950 border-s-secondary-support-400;
 }
 .aegov-fileupload.fileupload-variant-neutral-max .fileupload__input-wrapper:has(:focus-visible) .fileupload__browse-btn,
 .aegov-fileupload.fileupload-variant-neutral-min .fileupload__input-wrapper:has(:focus-visible) .fileupload__browse-btn {
-  @apply bg-seablue-400 text-seablue-950 border-s-seablue-400 dark:bg-seablue-400 dark:text-seablue-950 dark:border-s-seablue-400;
+  @apply bg-seablue-400 text-seablue-950 border-s-seablue-400;
 }
 
 .fileupload--disabled .fileupload__input-wrapper {
@@ -201,8 +193,9 @@
 /* Placeholder ("No file chosen") — (0,3,0) so it beats the per-variant
    filename colour above (also (0,3,0), earlier in source). At (0,1,0) it
    never applied and the placeholder showed in the variant's value colour. */
+/* Dark value aeblack-300: aeblack-400 measured 3.76:1 on the dark field. */
 .aegov-fileupload .fileupload__filename.fileupload__filename--empty {
-  @apply text-aeblack-500 dark:text-aeblack-400;
+  @apply text-aeblack-500-dark-300;
 }
 
 .fileupload__browse-btn {
@@ -283,11 +276,8 @@
    ============================================ */
 
 .fileupload__dropzone {
-  @apply relative flex flex-col items-center
-         rounded-lg
-         border-2 border-dashed
-         bg-whitely-50
-         transition-all duration-200 dark:bg-aeblack-800;
+  @apply relative flex flex-col items-center rounded-lg border-2 border-dashed bg-whitely-50-dark-aeblack-800
+         transition-all duration-200;
 }
 
 .fileupload--disabled .fileupload__dropzone {
@@ -303,12 +293,22 @@
   opacity: 1;
 }
 
+/* In dark mode the drop area (aeblack-800) is lighter than the page, and an
+   outline button's 400 text can fall under 4.5:1 on it with some brand colours
+   (Tech Blue: 4.28:1). Inside the zone the button uses 300 instead. These read
+   variables that exist only in dark mode, so in light mode the two lines are
+   not valid and the button keeps its normal light colour. */
+.fileupload__dropzone-btn {
+  --aegov-primary-600-dark-400: var(--aegov-primary-700-dark-300);
+  --aegov-secondary-600-dark-400: var(--aegov-secondary-700-dark-300);
+}
+
 .fileupload__drop-prompt {
   @apply flex flex-col items-center;
 }
 
 .fileupload__drop-text {
-  @apply text-aeblack-600 text-center p-2 dark:text-aeblack-300;
+  @apply text-aeblack-600-dark-300 text-center p-2;
 }
 
 /* Dropzone sizes (dropzone button is aegov-button — no custom styles needed) */
@@ -347,13 +347,11 @@
 
 /* In dropzone variant, list inside the zone */
 .fileupload--dropzone .fileupload__file-list {
-  @apply mt-4 pt-4 border-t border-primary-200 dark:border-primary-800;
+  @apply mt-4 pt-4 border-t border-primary-200-dark-800;
 }
 
 .fileupload__file-item {
-  @apply flex items-center gap-2
-         bg-whitely-100 rounded-md
-         transition-colors duration-150 dark:bg-aeblack-700;
+  @apply flex items-center gap-2 bg-whitely-100-dark-aeblack-700 rounded-md transition-colors duration-150;
 }
 
 .fileupload__file-item + .fileupload__file-item {
@@ -361,45 +359,41 @@
 }
 
 .fileupload__file-icon {
-  @apply shrink-0 text-primary-500 dark:text-primary-400;
+  @apply shrink-0 text-primary-500-dark-400;
 }
 
 /* Long names wrap instead of being cut with "…" (the full name was only in a
    mouse tooltip), so keyboard, touch and zoom users can read which file they
    picked (DS-A11Y-fileupload-10). */
 .fileupload__file-name {
-  @apply flex-1 min-w-0 text-primary-900 font-medium dark:text-whitely-100;
+  @apply flex-1 min-w-0 text-primary-900-dark-whitely-100 font-medium;
   overflow-wrap: anywhere;
 }
 
 /* Files left out by max-files: information, not an error (DS-A11Y-fileupload-11). */
 .fileupload__notice {
-  @apply text-sm text-aeblack-700 mt-1.5 leading-snug dark:text-aeblack-200;
+  @apply text-sm text-aeblack-700-dark-200 mt-1.5 leading-snug;
 }
 
 /* Variant-aware file list icon + name colours */
-.aegov-fileupload.fileupload-variant-secondary .fileupload__file-icon   { @apply text-secondary-500 dark:text-secondary-400; }
-.aegov-fileupload.fileupload-variant-secondary .fileupload__file-name   { @apply text-secondary-900 dark:text-whitely-100; }
-.aegov-fileupload.fileupload-variant-neutral-max .fileupload__file-icon { @apply text-aeblack-700 dark:text-aeblack-300; }
-.aegov-fileupload.fileupload-variant-neutral-max .fileupload__file-name { @apply text-aeblack-950 dark:text-whitely-100; }
-.aegov-fileupload.fileupload-variant-neutral-min .fileupload__file-icon { @apply text-aeblack-400 dark:text-aeblack-400; }
-.aegov-fileupload.fileupload-variant-neutral-min .fileupload__file-name { @apply text-aeblack-700 dark:text-aeblack-200; }
+.aegov-fileupload.fileupload-variant-secondary .fileupload__file-icon   { @apply text-secondary-500-dark-400; }
+.aegov-fileupload.fileupload-variant-secondary .fileupload__file-name   { @apply text-secondary-900-dark-whitely-100; }
+.aegov-fileupload.fileupload-variant-neutral-max .fileupload__file-icon { @apply text-aeblack-700-dark-300; }
+.aegov-fileupload.fileupload-variant-neutral-max .fileupload__file-name { @apply text-aeblack-950-dark-whitely-100; }
+.aegov-fileupload.fileupload-variant-neutral-min .fileupload__file-icon { @apply text-aeblack-400; }
+.aegov-fileupload.fileupload-variant-neutral-min .fileupload__file-name { @apply text-aeblack-700-dark-200; }
 
 .fileupload__file-size {
-  @apply shrink-0 text-aeblack-500 dark:text-aeblack-400;
+  @apply shrink-0 text-aeblack-500-dark-300;
 }
 
 /* p-0: the UA's 1px 6px button padding left a 20–32px button too little
    room and squashed the 12–20px icon. */
 .fileupload__remove-btn {
-  @apply shrink-0 flex items-center justify-center p-0
-         rounded cursor-pointer border-0 bg-transparent
-         text-aeblack-400
-         hover:text-aered-600 hover:bg-aered-50
-         focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-support-500
-         transition-colors duration-150
-         dark:text-aeblack-400 dark:hover:text-aered-300 dark:hover:bg-aered-950
-         dark:focus-visible:outline-primary-support-400;
+  @apply shrink-0 flex items-center justify-center p-0 rounded cursor-pointer border-0 bg-transparent text-aeblack-400
+         hover:text-aered-600-dark-300 hover:bg-aered-50-dark-950 focus-visible:outline-2
+         focus-visible:outline-offset-1 focus-visible:outline-primary-support-500-dark-400 transition-colors
+         duration-150;
 }
 .fileupload__remove-btn svg {
   @apply shrink-0;
@@ -506,17 +500,17 @@
 /* Invalid idle — red border on wrapper + dropzone (mirrors aegov-input). */
 :host(.is-invalid) .fileupload__input-wrapper,
 :host(.is-invalid) .fileupload__dropzone {
-  @apply border-aered-600 dark:border-aered-500;
+  @apply border-aered-600-dark-500;
 }
 
 /* Invalid + focus — red ring with offset (mirrors aegov-input). */
 :host(.is-invalid) .fileupload__input-wrapper:has(:focus-visible),
 :host(.is-invalid) .fileupload__dropzone:has(:focus-visible) {
-  @apply ring-1 ring-offset-2 ring-aered-500 dark:ring-aered-400 border-2 border-aered-500 dark:border-aered-400;
+  @apply ring-1 ring-offset-2 ring-aered-500-dark-400 border-2 border-aered-500-dark-400;
 }
 
 .aegov-fileupload__error {
-  @apply text-sm text-aered-600 mt-1.5 flex items-start gap-1.5 leading-snug dark:text-aered-400;
+  @apply text-sm text-aered-600-dark-400 mt-1.5 flex items-start gap-1.5 leading-snug;
   /* One line per rejected file (DS-A11Y-fileupload-05). */
   white-space: pre-line;
 }
